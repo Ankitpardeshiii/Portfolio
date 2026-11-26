@@ -5,55 +5,131 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ankit Pardeshi | Data Science &amp; AI Portfolio</title>
   <meta name="description" content="Portfolio of Ankit Pardeshi — Data Science and AI student building intelligent systems through machine learning, data analysis, and real-world projects.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="hero_bg.jpg" fetchpriority="high">
 
-  <!-- Google Fonts: Pixel Fonts (Press Start 2P, Silkscreen) + Clean Modern Fonts (Inter, Outfit) -->
+  <!-- Fonts: Phudu display, Instrument Sans body, Silkscreen UI accents -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Phudu:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 
-  <!-- RemixIcon & Devicon -->
+  <!-- Icons -->
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
-  <!-- Main Portfolio Stylesheet -->
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
+  <noscript><style>#mc-preloader { display: none !important; }</style></noscript>
 </head>
 <body class="mc-body">
 
-  <!-- Background XP Orbs Particles Canvas -->
-  <canvas id="particle-canvas"></canvas>
+  <!-- ==========================================
+       PRELOADER — MINECRAFT WORLD GENERATION
+       ========================================== -->
+  <div class="mc-preloader" id="mc-preloader" aria-hidden="false">
+    <div class="mc-preloader-scene" aria-hidden="true">
+      <img class="mc-preloader-landscape" src="assets/biomes/plains-village.webp" alt="" fetchpriority="high" decoding="async">
+      <div class="mc-preloader-haze"></div>
+      <div class="mc-preloader-sun"></div>
+      <div class="mc-preloader-particles" id="mc-preloader-particles"></div>
+    </div>
 
-  <!-- Custom Crosshair Cursor -->
-  <div class="mc-cursor" id="mc-cursor"></div>
+    <div class="mc-preloader-inner">
+      <div class="mc-preloader-topline">
+        <span class="mc-preloader-brand"><span class="mc-preloader-brand-mark"></span> ANKIT PARDESHI</span>
+        <span class="mc-preloader-world-id">OVERWORLD <i></i> WORLD 001</span>
+      </div>
+
+      <div class="mc-preloader-panel">
+        <div class="mc-preloader-identity">
+          <div class="mc-preloader-cube" aria-hidden="true">
+            <span class="mc-cube-face mc-cube-face--top"></span>
+            <span class="mc-cube-face mc-cube-face--front"></span>
+            <span class="mc-cube-face mc-cube-face--side"></span>
+          </div>
+          <div class="mc-preloader-identity-copy">
+            <span class="mc-preloader-kicker">WORLD INITIALIZATION</span>
+            <span class="mc-preloader-biome">PLAINS BIOME <i></i> OVERWORLD</span>
+          </div>
+          <span class="mc-preloader-coordinate" aria-hidden="true">01 / 06</span>
+        </div>
+
+        <h1 class="mc-preloader-title">WORLD<br><span>GENERATION</span></h1>
+        <p class="mc-preloader-intro">A new world is taking shape. Preparing the landscape and Ankit's interactive portfolio.</p>
+
+        <div class="mc-preloader-status" aria-live="polite">
+          <span class="mc-preloader-status-dot" aria-hidden="true"></span>
+          <span id="mc-preloader-message">Generating Overworld...</span>
+        </div>
+
+        <div class="mc-preloader-progress">
+          <div class="mc-preloader-meta">
+            <span class="mc-preloader-label" id="mc-preloader-stage">Waiting for the landscape</span>
+            <span class="mc-preloader-pct" id="mc-preloader-pct">0%</span>
+          </div>
+          <div class="mc-preloader-bar" id="mc-preloader-bar" role="progressbar" aria-label="World generation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="mc-preloader-fill" id="mc-preloader-fill"></span>
+            <span class="mc-preloader-bar-glint" aria-hidden="true"></span>
+          </div>
+          <div class="mc-preloader-progress-foot">
+            <span>LANDSCAPE <i></i> PORTFOLIO <i></i> VOXEL WORLD</span>
+            <span class="mc-preloader-progress-state" id="mc-preloader-progress-state">INITIALIZING</span>
+          </div>
+        </div>
+
+        <button type="button" class="mc-preloader-skip" id="mc-preloader-skip">Enter world <i class="ri-arrow-right-line" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="mc-preloader-bottomline">
+        <span>DATA SCIENCE <i></i> AI <i></i> DEVELOPMENT</span>
+        <span>THE WORLD IS YOURS TO EXPLORE</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const preloader = document.getElementById('mc-preloader');
+      window.mcPreloaderFailsafe = window.setTimeout(() => {
+        if (preloader && !preloader.classList.contains('is-done')) {
+          preloader.classList.add('is-done');
+        }
+      }, 10000);
+    })();
+  </script>
+
+  <!-- Custom Cursor (Desktop fine-pointer only) -->
+  <div id="magic-cursor" aria-hidden="true">
+    <div id="ball">
+      <span class="ball-label" id="ball-label"></span>
+    </div>
+  </div>
 
   <!-- ==========================================
-       TOP NAVIGATION BAR & HOTBAR HUD
+       SECTION 01 — FLOATING NAVIGATION
        ========================================== -->
   <header class="mc-navbar" id="navbar">
     <div class="mc-nav-container">
-      <a href="#home" class="mc-nav-logo">
-        <span class="mc-block-icon">🟩</span>
+      <a href="#home" class="mc-nav-logo" aria-label="Ankit Pardeshi Home">
+        <span class="mc-voxel-mark" aria-hidden="true"></span>
         <span class="mc-logo-text">ANKIT PARDESHI</span>
       </a>
 
-      <!-- Desktop Navigation Slots -->
-      <nav class="mc-nav-menu" id="nav-menu">
-        <a href="#home"         class="mc-nav-slot active" data-slot="1"><span class="mc-slot-num">1</span><i class="ri-compass-3-line"></i> Home</a>
-        <a href="#about"        class="mc-nav-slot" data-slot="2"><span class="mc-slot-num">2</span><i class="ri-user-4-line"></i> Profile</a>
-        <a href="#experience"   class="mc-nav-slot" data-slot="3"><span class="mc-slot-num">3</span><i class="ri-map-pin-line"></i> Journey</a>
-        <a href="#skills"       class="mc-nav-slot" data-slot="4"><span class="mc-slot-num">4</span><i class="ri-briefcase-line"></i> Inventory</a>
-        <a href="#certificates" class="mc-nav-slot" data-slot="5"><span class="mc-slot-num">5</span><i class="ri-award-line"></i> Advancements</a>
-        <a href="#projects"     class="mc-nav-slot" data-slot="6"><span class="mc-slot-num">6</span><i class="ri-archive-line"></i> Chests</a>
-        <a href="#contact"      class="mc-nav-slot" data-slot="7"><span class="mc-slot-num">7</span><i class="ri-message-3-line"></i> Contact</a>
+      <nav class="mc-nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <a href="#home" class="mc-nav-slot active"><span class="mc-slot-pip"></span><span>Home</span></a>
+        <a href="#about" class="mc-nav-slot"><span class="mc-slot-pip"></span><span>About</span></a>
+        <a href="#projects" class="mc-nav-slot"><span class="mc-slot-pip"></span><span>Projects</span></a>
+        <a href="#skills" class="mc-nav-slot"><span class="mc-slot-pip"></span><span>Skills</span></a>
+        <a href="#experience" class="mc-nav-slot"><span class="mc-slot-pip"></span><span>Experience</span></a>
+        <a href="#certificates" class="mc-nav-slot"><span class="mc-slot-pip"></span><span>Certificates</span></a>
+        <a href="#contact" class="mc-nav-slot"><span class="mc-slot-pip"></span><span>Contact</span></a>
       </nav>
 
-      <!-- Right Controls: Audio SFX Toggle & Mobile Hamburger -->
       <div class="mc-nav-actions">
         <button class="mc-btn-icon" id="sfx-toggle" aria-label="Toggle Sound Effects" title="Toggle Sound Effects">
           <i class="ri-volume-up-fill" id="sfx-icon"></i>
         </button>
 
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
           <span></span>
           <span></span>
           <span></span>
@@ -62,1014 +138,1062 @@
     </div>
   </header>
 
-  <!-- ==========================================
-       HERO SECTION — CINEMATIC LANDSCAPE
-       ========================================== -->
-  <section class="mc-hero" id="home">
-    <!-- Voxel Cloud Animations -->
-    <div class="mc-clouds">
-      <div class="mc-cloud cloud-1"></div>
-      <div class="mc-cloud cloud-2"></div>
-      <div class="mc-cloud cloud-3"></div>
-    </div>
+  <main>
+    <!-- ==========================================
+         SECTION 02 — HERO / OVERWORLD LANDING
+         ========================================== -->
+    <section class="mc-hero" id="home">
+      <div class="mc-hero-bg-layer" aria-hidden="true"></div>
+      <div class="mc-hero-atmosphere" aria-hidden="true"></div>
+      <div class="mc-hero-silhouette" aria-hidden="true"></div>
 
-    <div class="container">
-      <div class="mc-hero-wrapper">
+      <div class="container">
+        <div class="mc-hero-grid">
 
-        <!-- Left: Hero Text -->
-        <div class="mc-hero-content reveal reveal-left active">
-          <div class="mc-badge">
-            <span class="mc-emerald-sparkle">💎</span> DATA SCIENCE &amp; AI DEVELOPER
-          </div>
-
-          <h1 class="mc-hero-title">
-            <span class="mc-main-name">ANKIT PARDESHI</span>
-          </h1>
-
-          <div class="mc-hero-subtitle">
-            <span class="mc-class-label">CLASS:</span>
-            <span class="typing-container" id="typing-text"></span>
-          </div>
-
-          <p class="mc-hero-tagline">
-            Building intelligent systems from data to deployment — through machine learning, exploratory analysis, and real-world projects that solve genuine problems.
-          </p>
-
-          <!-- Action Buttons (Block 3D Style) -->
-          <div class="mc-hero-actions">
-            <a href="#about" class="mc-btn mc-btn-primary">
-              <span class="mc-btn-text">VIEW PROFILE</span>
-              <i class="ri-arrow-down-line"></i>
-            </a>
-            <a href="#projects" class="mc-btn mc-btn-gold">
-              <span class="mc-btn-text">OPEN CHESTS</span>
-              <i class="ri-archive-line"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right: Player Avatar & HUD Container -->
-        <div class="mc-hero-hud-card reveal reveal-right active">
-          <!-- Player Profile Box -->
-          <div class="mc-hud-frame">
-            <div class="mc-hud-header">
-              <div class="mc-hud-title">PLAYER STATS</div>
-              <div class="mc-hud-version">v2.0.26</div>
+          <!-- Left: Editorial Identity & CTAs -->
+          <div class="mc-hero-content">
+            <div class="mc-eyebrow-pill" data-hero-anim="eyebrow">
+              <span class="mc-grass-dot" aria-hidden="true"></span>
+              <span>DATA SCIENCE <span class="mc-hero-eyebrow-divider">/</span> AI <span class="mc-hero-eyebrow-divider">/</span> DEVELOPMENT</span>
             </div>
 
-            <!-- Avatar Container -->
-            <div class="mc-hud-avatar-box">
-              <img src="photo.jpg" alt="Ankit Pardeshi — Data Science & AI Developer" class="mc-player-img">
-              <span class="mc-status-online"><i class="ri-checkbox-blank-circle-fill"></i> ONLINE</span>
+            <h1 class="mc-hero-title" data-hero-anim="title" aria-label="Ankit Pardeshi">
+              <span class="mc-hero-name-line">ANKIT</span>
+              <span class="mc-hero-name-line mc-hero-name-line--accent">PARDESHI</span>
+            </h1>
+
+            <div class="mc-hero-role-row" data-hero-anim="role">
+              <span>Data Science &amp; AI Student</span>
+              <span class="mc-hero-role-separator" aria-hidden="true">|</span>
+              <span>Data Analyst</span>
+              <span class="mc-hero-role-separator" aria-hidden="true">|</span>
+              <span>Developer</span>
             </div>
 
-            <!-- Player Status Bars (Hearts, Hunger, Level, XP) -->
-            <div class="mc-hud-meters">
-              <!-- Hearts Row -->
-              <div class="mc-hud-row">
-                <span class="mc-hud-label">HEALTH</span>
-                <div class="mc-hearts">
-                  <span class="mc-heart">❤️</span><span class="mc-heart">❤️</span><span class="mc-heart">❤️</span><span class="mc-heart">❤️</span><span class="mc-heart">❤️</span>
-                  <span class="mc-heart">❤️</span><span class="mc-heart">❤️</span><span class="mc-heart">❤️</span><span class="mc-heart">❤️</span><span class="mc-heart">❤️</span>
-                </div>
-              </div>
-
-              <!-- Hunger Row -->
-              <div class="mc-hud-row">
-                <span class="mc-hud-label">STAMINA</span>
-                <div class="mc-hunger">
-                  <span class="mc-food">🍗</span><span class="mc-food">🍗</span><span class="mc-food">🍗</span><span class="mc-food">🍗</span><span class="mc-food">🍗</span>
-                  <span class="mc-food">🍗</span><span class="mc-food">🍗</span><span class="mc-food">🍗</span><span class="mc-food">🍗</span><span class="mc-food">🍗</span>
-                </div>
-              </div>
-
-              <!-- Level & XP Bar -->
-              <div class="mc-xp-section">
-                <div class="mc-xp-meta">
-                  <span class="mc-xp-level">LVL 20</span>
-                  <span class="mc-xp-text">EXP TO NEXT LEVEL: 400/400 XP</span>
-                </div>
-                <div class="mc-xp-bar">
-                  <div class="mc-xp-fill" id="hero-xp-fill" style="width: 90%;"></div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Terrain Pixel Border Divider -->
-    <div class="mc-terrain-divider"></div>
-  </section>
-
-  <!-- ==========================================
-       ABOUT SECTION — PLAYER PROFILE & VILLAGE SCENERY
-       ========================================== -->
-  <section class="mc-section mc-section-village" id="about">
-    <div class="container">
-      <div class="mc-section-header reveal">
-        <div class="mc-section-eyebrow"><i class="ri-user-3-fill"></i> CHARACTER DETAILS</div>
-        <h2 class="mc-section-title">PLAYER PROFILE</h2>
-      </div>
-
-      <div class="mc-about-grid">
-        <!-- Player Bio Scroll Box -->
-        <div class="mc-panel mc-scroll-panel reveal reveal-left">
-          <div class="mc-panel-header">
-            <span class="mc-panel-title">📜 BIOGRAPHY &amp; OBJECTIVES</span>
-            <span class="mc-panel-tag">AI / DATA SCIENCE</span>
-          </div>
-
-          <div class="mc-bio-body">
-            <h3>Unraveling complexity through <span class="mc-text-gold">Data Science</span></h3>
-            <p>
-              I am an aspiring Data Scientist and Analyst with a deep-seated passion for converting raw, unstructured datasets into predictive intelligence. My journey is fueled by a curiosity for how machine learning and artificial intelligence can address challenging industry roadblocks.
+            <p class="mc-hero-tagline" data-hero-anim="tagline">
+              Building intelligent systems from data to deployment — through machine learning, exploratory analysis, and real-world projects that solve genuine problems.
             </p>
-            <p>
-              With extensive involvement in open-source development programs, I enjoy writing clean, scalable Python scripts, collaborating across remote ecosystems, and learning next-generation mathematical modeling. I thrive on collaborative engineering and building data-driven products that deliver measurable, real-world value.
-            </p>
+
+            <div class="mc-hero-actions" data-hero-anim="actions">
+              <a href="#about" class="mc-btn mc-btn-primary">
+                <span>Explore My World</span>
+                <i class="ri-arrow-down-line"></i>
+              </a>
+              <a href="#projects" class="mc-btn mc-btn-secondary">
+                <span>View My Projects</span>
+                <i class="ri-arrow-right-up-line"></i>
+              </a>
+            </div>
+
+            <div class="mc-world-coords" data-hero-anim="coords" aria-hidden="true">
+              <span class="mc-world-coords-index">01</span>
+              <span>AN OPEN WORLD OF DATA &amp; IDEAS</span>
+              <span class="mc-coord-sep">—</span>
+              <span>PUNE, INDIA</span>
+            </div>
           </div>
+
+          <!-- Right: Interactive 3D Minecraft Earth -->
+          <div class="mc-hero-globe-col" data-hero-anim="globe">
+            <div class="mc-earth-stage">
+              <div class="mc-earth-orbit-label mc-earth-orbit-label--top" aria-hidden="true">THE OVERWORLD <span>·</span> LIVE WORLD</div>
+              <div class="mc-earth-glow" aria-hidden="true"></div>
+              <div class="mc-earth-orbit" aria-hidden="true"><span></span></div>
+              <div class="mc-earth-container" id="mc-earth-container" data-cursor="EXPLORE">
+                <canvas id="mc-earth-fallback" class="mc-earth-fallback" aria-label="Minecraft Earth Voxel Globe"></canvas>
+              </div>
+              <div class="mc-earth-orbit-label mc-earth-orbit-label--bottom" aria-hidden="true"><span class="mc-earth-live-dot"></span> DRAG TO DISCOVER</div>
+
+              <!-- Floating Biome Discovery Card -->
+              <aside class="mc-biome-card" id="mc-biome-card" aria-hidden="true" aria-live="polite">
+                <div class="mc-biome-card-top">
+                  <span class="mc-biome-tag" id="mc-biome-tag">BIOME DISCOVERED</span>
+                  <button type="button" class="mc-biome-close" id="mc-biome-close" aria-label="Close biome info">&times;</button>
+                </div>
+                <div class="mc-biome-title-row">
+                  <span class="mc-biome-icon" id="mc-biome-icon" aria-hidden="true">🌿</span>
+                  <h2 class="mc-biome-title" id="mc-biome-title">Plains Village</h2>
+                </div>
+                <p class="mc-biome-desc" id="mc-biome-desc">A bustling Overworld village with oak-and-spruce houses, a cobblestone well, irrigated crop farms, and Villagers.</p>
+              </aside>
+            </div>
+
+            <div class="mc-earth-controls">
+              <span class="mc-earth-hint"><i class="ri-drag-move-2-line"></i> Drag to explore the Overworld · Click a biome</span>
+              <button type="button" class="mc-btn-reset" id="mc-earth-reset" title="Reset globe orientation">
+                <i class="ri-compass-3-line"></i> Reset View
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="mc-scroll-cue" aria-hidden="true">
+        <span>SCROLL</span>
+        <span class="mc-scroll-line"></span>
+      </div>
+
+      <!-- Layered Terrain Divider -->
+      <div class="mc-terrain-divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 03 — PLAYER PROFILE / ABOUT ME
+         ========================================== -->
+    <section class="mc-section mc-section-alt" id="about">
+      <div class="container">
+        <div class="mc-section-header">
+          <div class="mc-section-eyebrow"><i class="ri-user-3-fill"></i> ABOUT ANKIT <span> / 01</span></div>
+          <h2 class="mc-section-title js-split-text">DATA TO DEPLOYMENT</h2>
         </div>
 
-        <!-- Stat Item Counters -->
-        <div class="mc-stats-grid reveal reveal-right">
+        <p class="mc-editorial-lead gsap-reveal-up">Building intelligent systems from data to deployment.</p>
 
-          <div class="mc-stat-box mc-slot-card">
-            <div class="mc-item-icon-wrap">
-              <span class="mc-item-emoji">📦</span>
-            </div>
-            <div class="mc-stat-info">
-              <span class="mc-stat-num" id="stat-projects">4</span>
-              <span class="mc-stat-label">Projects Completed</span>
+        <div class="mc-profile-layout">
+          <!-- Asymmetric Left: Editorial Portrait + Metadata -->
+          <div class="mc-profile-portrait-col gsap-reveal-left">
+            <div class="mc-panel mc-portrait-card">
+              <div class="mc-avatar-frame mc-img-reveal">
+                <img src="photo.jpg" alt="Ankit Pardeshi — Data Science &amp; AI Developer" class="mc-player-img" loading="lazy" decoding="async">
+              </div>
+
+              <div class="mc-profile-meta">
+                <div class="mc-meta-row">
+                  <span class="mc-meta-label">NAME</span>
+                  <span class="mc-meta-value">Ankit Pardeshi</span>
+                </div>
+                <div class="mc-meta-row">
+                  <span class="mc-meta-label">CLASS</span>
+                  <span class="mc-meta-value">AI/ML &amp; Data Science Student</span>
+                </div>
+                <div class="mc-meta-row">
+                  <span class="mc-meta-label">WORLD</span>
+                  <span class="mc-meta-value">Data to Deployment</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="mc-stat-box mc-slot-card">
-            <div class="mc-item-icon-wrap">
-              <span class="mc-item-emoji">🌐</span>
+          <!-- Asymmetric Right: Editorial Bio + Animated Counters -->
+          <div class="mc-profile-content-col gsap-reveal-right">
+            <div class="mc-panel mc-profile-card">
+              <div class="mc-panel-header">
+                <span class="mc-panel-title">PLAYER STATUS</span>
+                <span class="mc-panel-tag">DATA SCIENCE &amp; AI</span>
+              </div>
+
+              <div class="mc-bio-body">
+                <h3>Unraveling complexity through <span class="mc-text-accent">Data Science</span></h3>
+                <p>
+                  I am an aspiring Data Scientist and Analyst with a deep-seated passion for converting raw, unstructured datasets into predictive intelligence. My journey is fueled by a curiosity for how machine learning and artificial intelligence can address challenging industry roadblocks.
+                </p>
+                <p>
+                  With extensive involvement in open-source development programs, I enjoy writing clean, scalable Python scripts, collaborating across remote ecosystems, and learning next-generation mathematical modeling. I thrive on collaborative engineering and building data-driven products that deliver measurable, real-world value.
+                </p>
+              </div>
             </div>
-            <div class="mc-stat-info">
-              <span class="mc-stat-num" id="stat-opensource">5+</span>
-              <span class="mc-stat-label">Open Source Programs</span>
+
+            <!-- Verified Portfolio Milestones -->
+            <div class="mc-stats-grid">
+              <div class="mc-stat-box gsap-stagger-stat">
+                <div class="mc-stat-icon"><i class="ri-archive-2-fill"></i></div>
+                <div class="mc-stat-info">
+                  <span class="mc-stat-num" id="stat-projects" data-count="4" data-suffix="">4</span>
+                  <span class="mc-stat-label">Projects Completed</span>
+                </div>
+              </div>
+
+              <div class="mc-stat-box gsap-stagger-stat">
+                <div class="mc-stat-icon"><i class="ri-global-fill"></i></div>
+                <div class="mc-stat-info">
+                  <span class="mc-stat-num" id="stat-opensource" data-count="5" data-suffix="+">5+</span>
+                  <span class="mc-stat-label">Open Source Programs</span>
+                </div>
+              </div>
+
+              <div class="mc-stat-box gsap-stagger-stat">
+                <div class="mc-stat-icon"><i class="ri-stack-fill"></i></div>
+                <div class="mc-stat-info">
+                  <span class="mc-stat-num" id="stat-tech" data-count="12" data-suffix="+">12+</span>
+                  <span class="mc-stat-label">Technologies Applied</span>
+                </div>
+              </div>
+
+              <div class="mc-stat-box gsap-stagger-stat">
+                <div class="mc-stat-icon"><i class="ri-git-commit-fill"></i></div>
+                <div class="mc-stat-info">
+                  <span class="mc-stat-num" id="stat-commits" data-count="400" data-suffix="+">400+</span>
+                  <span class="mc-stat-label">GitHub Contributions</span>
+                </div>
+              </div>
             </div>
           </div>
-
-          <div class="mc-stat-box mc-slot-card">
-            <div class="mc-item-icon-wrap">
-              <span class="mc-item-emoji">📚</span>
-            </div>
-            <div class="mc-stat-info">
-              <span class="mc-stat-num" id="stat-tech">12+</span>
-              <span class="mc-stat-label">Technologies Learned</span>
-            </div>
-          </div>
-
-          <div class="mc-stat-box mc-slot-card">
-            <div class="mc-item-icon-wrap">
-              <span class="mc-item-emoji">⚡</span>
-            </div>
-            <div class="mc-stat-info">
-              <span class="mc-stat-num" id="stat-commits">400+</span>
-              <span class="mc-stat-label">GitHub Contributions</span>
-            </div>
-          </div>
-
         </div>
+      </div>
+    </section>
+
+    <div class="mc-marquee mc-editorial-marquee" aria-hidden="true">
+      <div class="mc-marquee-track">
+        <span>DATA SCIENCE</span><span class="mc-m-sep">✳</span>
+        <span>MACHINE LEARNING</span><span class="mc-m-sep">✳</span>
+        <span>PYTHON &amp; FASTAPI</span><span class="mc-m-sep">✳</span>
+        <span>DATA ANALYTICS</span><span class="mc-m-sep">✳</span>
+        <span>OPEN SOURCE</span><span class="mc-m-sep">✳</span>
+        <span>DATA SCIENCE</span><span class="mc-m-sep">✳</span>
+        <span>MACHINE LEARNING</span><span class="mc-m-sep">✳</span>
+        <span>PYTHON &amp; FASTAPI</span><span class="mc-m-sep">✳</span>
+        <span>DATA ANALYTICS</span><span class="mc-m-sep">✳</span>
+        <span>OPEN SOURCE</span><span class="mc-m-sep">✳</span>
       </div>
     </div>
-  </section>
 
-  <!-- ==========================================
-       EXPERIENCE SECTION — MINECART JOURNEY TRACK
-       ========================================== -->
-  <section class="mc-section mc-section-dark" id="experience">
-    <div class="container">
-      <div class="mc-section-header reveal">
-        <div class="mc-section-eyebrow"><i class="ri-map-pin-2-fill"></i> PROGRESSION PATH</div>
-        <h2 class="mc-section-title">DEVELOPER JOURNEY</h2>
-      </div>
+    <!-- ==========================================
+         SECTION 04 — MINECRAFT BUILD WORLD / PROJECTS
+         ========================================== -->
+    <section class="mc-section" id="projects">
+      <div class="container">
+        <div class="mc-section-header">
+          <div class="mc-section-eyebrow"><i class="ri-building-2-fill"></i> SELECTED WORK <span> / 02</span></div>
+          <h2 class="mc-section-title js-split-text">PROJECTS IN PRACTICE</h2>
+          <p class="mc-section-intro">Machine learning, data analysis and backend systems built around real problems.</p>
+        </div>
 
-      <!-- ======== FEATURED ROLE: AI/ML INTERN ======== -->
-      <div class="mc-featured-exp reveal">
-        <div class="mc-command-block">
-          <div class="mc-cb-badge">
-            <i class="ri-sparkling-2-fill"></i> FEATURED ROLE: AI/ML INTERN
-          </div>
-
-          <div class="mc-cb-header">
-            <div>
-              <span class="mc-cb-company">Dealplex Solutions Pvt. Ltd.</span>
-              <div class="mc-cb-location">
-                <i class="ri-map-pin-2-line"></i> Pune, Maharashtra, India
-              </div>
-              <h3 class="mc-cb-role">AI/ML Intern</h3>
+        <!-- Featured Build: BangaBites -->
+        <article class="mc-build-featured gsap-reveal-up" id="bangabites">
+          <div class="mc-build-featured-top">
+            <div class="mc-build-badge">
+              <span class="mc-status-pulse" aria-hidden="true"></span>
+              FEATURED BUILD · DEPLOYED PRODUCTION
             </div>
-            <span class="mc-cb-date">Sep 2026 – Present</span>
+            <span class="mc-project-index">00 // FLAGSHIP SYSTEM</span>
           </div>
 
-          <div class="mc-cb-divider"></div>
+          <div class="mc-build-featured-grid">
+            <!-- Procedural Minecraft Village / Restaurant Build -->
+            <div class="mc-build-scene mc-scene-village" data-cursor="INSPECT" aria-hidden="true">
+              <div class="mc-scene-grid-overlay"></div>
+              <div class="mc-voxel-structure mc-struct-restaurant">
+                <div class="mc-v-roof"></div>
+                <div class="mc-v-wall">
+                  <span class="mc-v-window"></span>
+                  <span class="mc-v-door"></span>
+                  <span class="mc-v-window"></span>
+                </div>
+                <div class="mc-v-ground"></div>
+              </div>
+              <span class="mc-scene-caption">VILLAGE MARKETPLACE BUILD</span>
+            </div>
 
-          <div class="mc-cb-grid">
-            <ul class="mc-cb-list">
+            <div class="mc-build-info">
+              <div class="mc-tags-row">
+                <span class="mc-tag mc-tag-grass">ML Recommendation</span>
+                <span class="mc-tag">Flask REST API</span>
+                <span class="mc-tag mc-tag-sand">Live on Render</span>
+              </div>
+
+              <h3 class="mc-project-title js-split-text">BangaBites</h3>
+              <p class="mc-project-subtitle">Smart Restaurant Recommendation System for Bengaluru</p>
+              <p class="mc-project-desc">
+                BangaBites is a deployed content-based restaurant recommendation system focused on Bengaluru restaurants. It recommends restaurants similar to a user's selected restaurant using TF-IDF and Cosine Similarity, while also considering weighted rating, popularity, and budget compatibility.
+              </p>
+
+              <ul class="mc-project-features-mini">
+                <li><i class="ri-checkbox-circle-fill"></i> TF-IDF &amp; Cosine Similarity recommendation engine</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Weighted rating, popularity &amp; budget scoring</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Cloud-deployed Flask REST API on Render</li>
+              </ul>
+
+              <div class="mc-build-actions">
+                <button type="button" class="mc-btn mc-btn-primary mc-open-modal-btn" data-project="bangabites">
+                  <i class="ri-terminal-box-line"></i> Inspect Build
+                </button>
+                <a href="https://bangabites.ankitpardeshi.xyz" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sand">
+                  <i class="ri-external-link-line"></i> Live Demo
+                </a>
+                <a href="https://github.com/Ankitpardeshiii/BangaBites" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-secondary">
+                  <i class="ri-github-fill"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated 6-Stage Recommendation Pipeline -->
+          <div class="mc-pipeline-strip" id="bangabites-pipeline">
+            <div class="mc-pipeline-strip-title">
+              <i class="ri-route-line"></i> RECOMMENDATION PIPELINE ARCHITECTURE
+            </div>
+            <div class="mc-pipeline-flow-mini">
+              <div class="mc-flow-node">
+                <span class="mc-flow-step">01</span>
+                <span class="mc-flow-name">Data Ingestion</span>
+              </div>
+              <span class="mc-flow-arrow" aria-hidden="true">→</span>
+              <div class="mc-flow-node">
+                <span class="mc-flow-step">02</span>
+                <span class="mc-flow-name">Preprocessing</span>
+              </div>
+              <span class="mc-flow-arrow" aria-hidden="true">→</span>
+              <div class="mc-flow-node">
+                <span class="mc-flow-step">03</span>
+                <span class="mc-flow-name">TF-IDF</span>
+              </div>
+              <span class="mc-flow-arrow" aria-hidden="true">→</span>
+              <div class="mc-flow-node">
+                <span class="mc-flow-step">04</span>
+                <span class="mc-flow-name">Cosine Similarity</span>
+              </div>
+              <span class="mc-flow-arrow" aria-hidden="true">→</span>
+              <div class="mc-flow-node">
+                <span class="mc-flow-step">05</span>
+                <span class="mc-flow-name">Flask API</span>
+              </div>
+              <span class="mc-flow-arrow" aria-hidden="true">→</span>
+              <div class="mc-flow-node mc-flow-node-accent">
+                <span class="mc-flow-step">06</span>
+                <span class="mc-flow-name">Render Deployment</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Alternating Case-Study Showcases for Remaining Builds -->
+        <div class="mc-builds-showcase">
+
+          <!-- Build 1: Behind The Feed (Visual Left, Content Right) -->
+          <article class="mc-build-showcase-row gsap-reveal-left" data-project="behindthefeed">
+            <div class="mc-build-visual mc-scene-map" data-cursor="INSPECT" aria-hidden="true">
+              <div class="mc-voxel-chart">
+                <span class="mc-vbar" style="height: 45%;"></span>
+                <span class="mc-vbar" style="height: 75%;"></span>
+                <span class="mc-vbar" style="height: 60%;"></span>
+                <span class="mc-vbar" style="height: 92%;"></span>
+                <span class="mc-vbar" style="height: 68%;"></span>
+              </div>
+              <span class="mc-scene-caption">ANALYTICS MAP WALL</span>
+            </div>
+            <div class="mc-build-card-body">
+              <span class="mc-project-num">01 // DATA ANALYTICS</span>
+              <h3 class="mc-project-card-title">Behind The Feed</h3>
+              <p class="mc-project-card-desc">A hands-on Instagram data analysis project that collects, cleans, and analyzes raw user data to extract insights on engagement trends, posting frequency, and user behavior.</p>
+              <div class="mc-card-tags">
+                <span class="mc-tag">Python</span>
+                <span class="mc-tag">Pandas</span>
+                <span class="mc-tag">Matplotlib</span>
+                <span class="mc-tag">Seaborn</span>
+              </div>
+              <div class="mc-card-actions">
+                <button type="button" class="mc-btn mc-btn-sm mc-btn-primary mc-open-modal-btn" data-project="behindthefeed">
+                  <i class="ri-terminal-box-line"></i> Inspect Build
+                </button>
+                <a href="https://github.com/Ankitpardeshiii/Behind-the-feed" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm mc-btn-secondary">
+                  <i class="ri-github-fill"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Build 2: Friend to Feature (Content Left, Visual Right — Alternating) -->
+          <article class="mc-build-showcase-row mc-showcase-reverse gsap-reveal-right" data-project="friendtofeature">
+            <div class="mc-build-visual mc-scene-redstone" data-cursor="INSPECT" aria-hidden="true">
+              <div class="mc-voxel-nodes">
+                <span class="mc-vnode n1"></span>
+                <span class="mc-vnode n2"></span>
+                <span class="mc-vnode n3"></span>
+                <span class="mc-vwire w1"></span>
+                <span class="mc-vwire w2"></span>
+              </div>
+              <span class="mc-scene-caption">REDSTONE GRAPH CIRCUIT</span>
+            </div>
+            <div class="mc-build-card-body">
+              <span class="mc-project-num">02 // ML &amp; GRAPHS</span>
+              <h3 class="mc-project-card-title">Friend to Feature</h3>
+              <p class="mc-project-card-desc">Explores social links and shared interests to identify potential connections and page recommendations through data analysis and network graph theory.</p>
+              <div class="mc-card-tags">
+                <span class="mc-tag">Scikit-Learn</span>
+                <span class="mc-tag">NetworkX</span>
+                <span class="mc-tag">Python</span>
+                <span class="mc-tag">NumPy</span>
+              </div>
+              <div class="mc-card-actions">
+                <button type="button" class="mc-btn mc-btn-sm mc-btn-primary mc-open-modal-btn" data-project="friendtofeature">
+                  <i class="ri-terminal-box-line"></i> Inspect Build
+                </button>
+                <a href="https://github.com/Ankitpardeshiii/Friends-to-feature" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm mc-btn-secondary">
+                  <i class="ri-github-fill"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Build 3: Data Before Doors (Visual Left, Content Right) -->
+          <article class="mc-build-showcase-row gsap-reveal-left" data-project="databeforedoors">
+            <div class="mc-build-visual mc-scene-house" data-cursor="INSPECT" aria-hidden="true">
+              <div class="mc-voxel-house">
+                <div class="mc-vh-roof"></div>
+                <div class="mc-vh-body"></div>
+                <div class="mc-vh-base"></div>
+              </div>
+              <span class="mc-scene-caption">TERRAIN VALUATION HOUSE</span>
+            </div>
+            <div class="mc-build-card-body">
+              <span class="mc-project-num">03 // PREDICTIVE ML</span>
+              <h3 class="mc-project-card-title">Data Before Doors</h3>
+              <p class="mc-project-card-desc">Real-time house price prediction model using machine learning, regression models, feature selection, and validation algorithms for accurate property valuation.</p>
+              <div class="mc-card-tags">
+                <span class="mc-tag">Python</span>
+                <span class="mc-tag">Scikit-Learn</span>
+                <span class="mc-tag">Regression</span>
+                <span class="mc-tag">Pandas</span>
+              </div>
+              <div class="mc-card-actions">
+                <button type="button" class="mc-btn mc-btn-sm mc-btn-primary mc-open-modal-btn" data-project="databeforedoors">
+                  <i class="ri-terminal-box-line"></i> Inspect Build
+                </button>
+                <a href="https://github.com/Ankitpardeshiii/Data-Before-Doors" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm mc-btn-secondary">
+                  <i class="ri-github-fill"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 05 — SKILLS INVENTORY
+         ========================================== -->
+    <section class="mc-section mc-section-alt" id="skills">
+      <div class="container">
+        <div class="mc-section-header">
+          <div class="mc-section-eyebrow"><i class="ri-briefcase-3-fill"></i> TOOLS &amp; METHODS <span> / 03</span></div>
+          <h2 class="mc-section-title js-split-text">TECHNICAL PRACTICE</h2>
+          <p class="mc-section-intro">A working toolkit across programming, analytics, machine learning and backend development.</p>
+        </div>
+
+        <div class="mc-inventory-window gsap-reveal-up">
+          <!-- Category Filter Tabs -->
+          <div class="mc-inv-toolbar">
+            <div class="mc-inv-tabs" role="tablist" aria-label="Skill Categories">
+              <button type="button" class="mc-inv-tab active" data-cat="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="mc-inv-tab" data-cat="programming" role="tab" aria-selected="false">Programming</button>
+              <button type="button" class="mc-inv-tab" data-cat="aiml" role="tab" aria-selected="false">AI / ML</button>
+              <button type="button" class="mc-inv-tab" data-cat="analytics" role="tab" aria-selected="false">Data Analytics</button>
+              <button type="button" class="mc-inv-tab" data-cat="backend" role="tab" aria-selected="false">Backend &amp; DB</button>
+              <button type="button" class="mc-inv-tab" data-cat="tools" role="tab" aria-selected="false">Tools</button>
+            </div>
+            <span class="mc-inv-hint">Hover or select an item to inspect</span>
+          </div>
+
+          <div class="mc-inv-layout">
+            <!-- Inventory Grid -->
+            <div class="mc-grid-slots" id="skills-grid">
+              <button type="button" class="mc-skill-item" data-cat-group="programming" data-title="Python" data-category="Programming" data-desc="Primary language for Data Science, Machine Learning, Backend APIs, and Automation." data-tools="Pandas, NumPy, Scikit-learn, Flask, FastAPI" data-applied="BangaBites, Dealplex AI/ML Intern, Behind The Feed, ESOC">
+                <span class="mc-slot selected"><i class="devicon-python-plain mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Python</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="programming" data-title="C++" data-category="Programming" data-desc="High-performance algorithms, batch matrix computation, and data structures." data-tools="Data Structures & Algorithms" data-applied="Elite Coders Winter of Code">
+                <span class="mc-slot"><i class="devicon-cplusplus-plain mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">C++</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="backend" data-title="SQL" data-category="Databases" data-desc="Relational querying, schema modeling, data extraction, and transformations." data-tools="MySQL, Oracle SQL" data-applied="Code Social (Data Analyst), Nexus Spring of Code">
+                <span class="mc-slot"><i class="devicon-mysql-plain mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">SQL</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="aiml" data-title="Scikit-Learn" data-category="AI / ML" data-desc="Predictive modeling, TF-IDF vectorization, Cosine Similarity, and regression pipelines." data-tools="Scikit-Learn, Regression, NetworkX" data-applied="BangaBites, Data Before Doors, Friend to Feature">
+                <span class="mc-slot"><i class="devicon-scikitlearn-plain mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Scikit-Learn</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="analytics" data-title="Pandas" data-category="Data Analytics" data-desc="DataFrame indexing, data cleaning, filtering, and structural aggregations." data-tools="Python, DataFrames, Data Pipelines" data-applied="Code Social, Behind The Feed, BangaBites, Data Before Doors">
+                <span class="mc-slot"><i class="devicon-pandas-plain mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Pandas</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="analytics" data-title="NumPy" data-category="Data Analytics" data-desc="Vectorized array calculations, matrix math, and numeric pipelines." data-tools="Matrices, Numeric Python" data-applied="Elite Coders WSoC, BangaBites, Scikit-Learn Pipelines">
+                <span class="mc-slot"><i class="devicon-numpy-plain mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">NumPy</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="analytics" data-title="Power BI" data-category="Data Analytics" data-desc="Interactive business dashboards, KPI visual reporting, and analytical outputs." data-tools="Dashboards, Report Building" data-applied="Code Social (Data Analyst)">
+                <span class="mc-slot"><i class="ri-dashboard-3-fill mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Power BI</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="analytics" data-title="Matplotlib" data-category="Data Analytics" data-desc="Static and custom statistical charts for exploratory data analysis." data-tools="Python Plotting" data-applied="Behind The Feed, Code Social EDA">
+                <span class="mc-slot"><i class="devicon-matplotlib-plain mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Matplotlib</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="analytics" data-title="Seaborn" data-category="Data Analytics" data-desc="Statistical heatmaps, correlation matrices, and distribution graphs." data-tools="Seaborn Visuals" data-applied="Behind The Feed, GirlScript Summer of Code">
+                <span class="mc-slot"><i class="ri-bar-chart-2-fill mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Seaborn</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="analytics" data-title="MS Excel" data-category="Data Analytics" data-desc="Pivot tables, formulas, lookups, and structured analytical summaries." data-tools="Spreadsheets" data-applied="Code Social, Analytical Reporting">
+                <span class="mc-slot"><i class="ri-file-excel-2-fill mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">MS Excel</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="backend" data-title="FastAPI" data-category="Backend Development" data-desc="Asynchronous REST API endpoints, validation, and backend AI integration." data-tools="FastAPI, Uvicorn, REST APIs" data-applied="Dealplex Solutions Pvt. Ltd. (AI/ML Intern)">
+                <span class="mc-slot"><i class="devicon-fastapi-plain mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">FastAPI</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="backend" data-title="Flask" data-category="Backend Development" data-desc="REST API deployment, web routing, and backend recommendation integration." data-tools="REST APIs, Render Deployment" data-applied="BangaBites (Live Cloud API)">
+                <span class="mc-slot"><i class="ri-flask-line mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Flask</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="backend" data-title="Oracle SQL" data-category="Databases" data-desc="Database normalization models and optimized querying schemas." data-tools="Oracle Database" data-applied="Nexus Spring of Code">
+                <span class="mc-slot"><i class="devicon-oracle-original mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Oracle SQL</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="aiml" data-title="Data Cleaning" data-category="AI / ML" data-desc="Handling missing values, outlier detection, and dataset preprocessing." data-tools="EDA Pipeline" data-applied="Dealplex AI/ML Intern, Code Social, Behind The Feed">
+                <span class="mc-slot"><i class="ri-magic-line mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Data Cleaning</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="aiml" data-title="Exploratory Data Analysis" data-category="AI / ML" data-desc="Pattern discovery, statistical summaries, and actionable data insights." data-tools="Exploratory Analysis" data-applied="Code Social, Behind The Feed">
+                <span class="mc-slot"><i class="ri-search-eye-line mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">EDA</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="tools" data-title="Git &amp; GitHub" data-category="Tools" data-desc="Branching strategies, conflict resolution, PR reviews, and repository maintenance." data-tools="Git CLI, GitHub" data-applied="Elite Summer of Code (Lead), GirlScript SoC, 400+ Contributions">
+                <span class="mc-slot"><i class="devicon-git-plain mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Git &amp; GitHub</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="tools" data-title="Render" data-category="Tools" data-desc="Web application hosting and continuous cloud deployment." data-tools="PaaS Deployment" data-applied="BangaBites (Live Production)">
+                <span class="mc-slot"><i class="ri-cloud-line mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Render</span>
+              </button>
+
+              <button type="button" class="mc-skill-item" data-cat-group="tools" data-title="Open Source" data-category="Tools" data-desc="Remote teamwork, pull request reviews, and community contributions." data-tools="ESOC, GSSoC, NSoC, ECWSoC, WoC Social" data-applied="5+ Open Source Programs">
+                <span class="mc-slot"><i class="ri-global-line mc-slot-icon"></i></span>
+                <span class="mc-slot-label-text">Open Source</span>
+              </button>
+            </div>
+
+            <!-- Selected Item Inspector Panel -->
+            <aside class="mc-inv-inspector" id="inv-inspector" aria-live="polite">
+              <div class="mc-inspector-header">
+                <span class="mc-inspector-cat" id="insp-cat">PROGRAMMING</span>
+                <h3 class="mc-inspector-title" id="insp-title">Python</h3>
+              </div>
+              <p class="mc-inspector-desc" id="insp-desc">Primary language for Data Science, Machine Learning, Backend APIs, and Automation.</p>
+              <div class="mc-inspector-meta">
+                <span class="mc-inspector-label">ECOSYSTEM &amp; TOOLS</span>
+                <p class="mc-inspector-tools" id="insp-tools">Pandas, NumPy, Scikit-learn, Flask, FastAPI</p>
+              </div>
+              <div class="mc-inspector-meta">
+                <span class="mc-inspector-label">APPLIED IN</span>
+                <div class="mc-inspector-tags" id="insp-applied">
+                  <span class="mc-tag mc-tag-grass">BangaBites</span>
+                  <span class="mc-tag mc-tag-grass">Dealplex AI/ML Intern</span>
+                  <span class="mc-tag mc-tag-grass">Behind The Feed</span>
+                  <span class="mc-tag mc-tag-grass">ESOC</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 06 — QUEST LOG / EXPERIENCE
+         ========================================== -->
+    <section class="mc-section" id="experience">
+      <div class="container">
+        <div class="mc-section-header">
+          <div class="mc-section-eyebrow"><i class="ri-map-pin-2-fill"></i> EXPERIENCE &amp; CONTRIBUTIONS <span> / 04</span></div>
+          <h2 class="mc-section-title js-split-text">WORK IN PROGRESS</h2>
+          <p class="mc-section-intro">Industry experience and open-source contributions, in chronological order.</p>
+        </div>
+
+        <!-- Featured Industry Quests -->
+        <div class="mc-quest-featured-grid">
+          <article class="mc-quest-card gsap-reveal-left">
+            <div class="mc-quest-top">
+              <span class="mc-quest-status status-progress">IN PROGRESS</span>
+              <span class="mc-quest-date">Sep 2026 – Present</span>
+            </div>
+            <div class="mc-quest-company">Dealplex Solutions Pvt. Ltd.</div>
+            <div class="mc-quest-location"><i class="ri-map-pin-2-line"></i> Pune, Maharashtra, India</div>
+            <h3 class="mc-quest-role">AI/ML Intern</h3>
+
+            <ul class="mc-quest-list">
               <li><i class="ri-checkbox-circle-fill"></i> Developing AI/ML solutions and backend features using Python, FastAPI, and REST APIs for real-world business applications.</li>
               <li><i class="ri-checkbox-circle-fill"></i> Working on data loading, preprocessing, analysis, and AI/ML workflows to support application development.</li>
               <li><i class="ri-checkbox-circle-fill"></i> Contributing to backend development and integration of AI-driven functionalities.</li>
               <li><i class="ri-checkbox-circle-fill"></i> Collaborating with the development team to implement and improve AI/ML-based solutions.</li>
             </ul>
 
-            <div class="mc-cb-stack">
-              <span class="mc-cb-stack-title">EQUIPPED STACK</span>
-              <div class="mc-cb-badges">
-                <span class="mc-tag">Python</span>
-                <span class="mc-tag">FastAPI</span>
-                <span class="mc-tag">REST APIs</span>
-                <span class="mc-tag">Machine Learning</span>
-                <span class="mc-tag">Data Preprocessing</span>
-                <span class="mc-tag">AI Workflows</span>
-              </div>
-
-              <span class="mc-cb-stack-title" style="margin-top: 1rem;">FOCUS AREAS</span>
-              <div class="mc-cb-badges">
-                <span class="mc-tag mc-tag-green">AI/ML Solutions</span>
-                <span class="mc-tag mc-tag-green">Backend Dev</span>
-                <span class="mc-tag mc-tag-green">Data Pipelines</span>
-                <span class="mc-tag mc-tag-green">System Integration</span>
-              </div>
+            <div class="mc-quest-tags">
+              <span class="mc-tag">Python</span>
+              <span class="mc-tag">FastAPI</span>
+              <span class="mc-tag">REST APIs</span>
+              <span class="mc-tag">Machine Learning</span>
+              <span class="mc-tag">Data Preprocessing</span>
             </div>
-          </div>
-        </div>
-      </div>
+          </article>
 
-      <!-- ======== FEATURED ROLE: COMMAND BLOCK / DIAMOND MILESTONE ======== -->
-      <div class="mc-featured-exp reveal">
-        <div class="mc-command-block">
-          <div class="mc-cb-badge">
-            <i class="ri-sparkling-2-fill"></i> FEATURED ROLE: DATA ANALYST
-          </div>
-
-          <div class="mc-cb-header">
-            <div>
-              <span class="mc-cb-company">Code Social</span>
-              <h3 class="mc-cb-role">Data Analyst</h3>
+          <article class="mc-quest-card gsap-reveal-right">
+            <div class="mc-quest-top">
+              <span class="mc-quest-status status-done">COMPLETED</span>
+              <span class="mc-quest-date">2026</span>
             </div>
-            <span class="mc-cb-date">2026</span>
-          </div>
+            <div class="mc-quest-company">Code Social</div>
+            <h3 class="mc-quest-role">Data Analyst</h3>
 
-          <div class="mc-cb-divider"></div>
-
-          <div class="mc-cb-grid">
-            <ul class="mc-cb-list">
+            <ul class="mc-quest-list">
               <li><i class="ri-checkbox-circle-fill"></i> Worked on data cleaning and preprocessing to prepare datasets for analysis.</li>
               <li><i class="ri-checkbox-circle-fill"></i> Performed exploratory data analysis to identify patterns, trends, and insights.</li>
-              <li><i class="ri-checkbox-circle-fill"></i> Used Python, Pandas and NumPy for data analysis and manipulation.</li>
-              <li><i class="ri-checkbox-circle-fill"></i> Worked with SQL and structured datasets.</li>
-              <li><i class="ri-checkbox-circle-fill"></i> Created visualizations and analytical outputs to communicate findings.</li>
-              <li><i class="ri-checkbox-circle-fill"></i> Applied data analysis techniques to convert raw data into meaningful insights.</li>
+              <li><i class="ri-checkbox-circle-fill"></i> Used Python, Pandas, and NumPy for data analysis and manipulation alongside SQL.</li>
+              <li><i class="ri-checkbox-circle-fill"></i> Created visualizations and Power BI outputs to communicate findings from raw data.</li>
             </ul>
 
-            <div class="mc-cb-stack">
-              <span class="mc-cb-stack-title">EQUIPPED STACK</span>
-              <div class="mc-cb-badges">
-                <span class="mc-tag">Python</span>
-                <span class="mc-tag">Pandas</span>
-                <span class="mc-tag">NumPy</span>
-                <span class="mc-tag">SQL</span>
-                <span class="mc-tag">Matplotlib</span>
-                <span class="mc-tag">Seaborn</span>
-                <span class="mc-tag">Power BI</span>
-              </div>
-
-              <span class="mc-cb-stack-title" style="margin-top: 1rem;">FOCUS AREAS</span>
-              <div class="mc-cb-badges">
-                <span class="mc-tag mc-tag-green">Data Cleaning</span>
-                <span class="mc-tag mc-tag-green">EDA</span>
-                <span class="mc-tag mc-tag-green">Visualization</span>
-                <span class="mc-tag mc-tag-green">Insights</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ======== MINECART TRACK TIMELINE ======== -->
-      <div class="mc-track-header-label"><i class="ri-git-commit-line"></i> OPEN SOURCE CONTRIBUTIONS &amp; MILESTONES</div>
-
-      <div class="mc-track-container">
-        <!-- Rails Graphic Backdrop -->
-        <div class="mc-rails-line"></div>
-
-        <!-- Node 1: Elite Summer of Code -->
-        <div class="mc-track-item reveal reveal-left">
-          <div class="mc-track-node">
-            <span class="mc-node-icon">🛤️</span>
-          </div>
-          <div class="mc-panel mc-track-panel">
-            <div class="mc-track-meta">
-              <span class="mc-track-date">July 2026 – Present</span>
-              <span class="mc-track-badge">LEAD ROLE</span>
-            </div>
-            <h3 class="mc-track-role">Open Source Lead Contributor</h3>
-            <div class="mc-track-company">Elite Summer of Code</div>
-            <p class="mc-track-desc">
-              Guiding incoming contributors on structural engineering practices. Conducting pull request reviews, validating data-science scripts, and leading architectural layouts for analytic modules.
-            </p>
-          </div>
-        </div>
-
-        <!-- Node 2: GirlScript Summer of Code -->
-        <div class="mc-track-item reveal reveal-right">
-          <div class="mc-track-node">
-            <span class="mc-node-icon">🛤️</span>
-          </div>
-          <div class="mc-panel mc-track-panel">
-            <div class="mc-track-meta">
-              <span class="mc-track-date">April 2026 – July 2026</span>
-            </div>
-            <h3 class="mc-track-role">Open Source Contributor</h3>
-            <div class="mc-track-company">GirlScript Summer of Code</div>
-            <p class="mc-track-desc">
-              Maintained data visualization components in React/Python dashboards. Built dynamic graphing utilities and resolved complex Git merge conflicts on high-traffic open repositories.
-            </p>
-          </div>
-        </div>
-
-        <!-- Node 3: Nexus Spring of Code -->
-        <div class="mc-track-item reveal reveal-left">
-          <div class="mc-track-node">
-            <span class="mc-node-icon">🛤️</span>
-          </div>
-          <div class="mc-panel mc-track-panel">
-            <div class="mc-track-meta">
-              <span class="mc-track-date">April 2026 – July 2026</span>
-            </div>
-            <h3 class="mc-track-role">Open Source Contributor</h3>
-            <div class="mc-track-company">Nexus Spring of Code</div>
-            <p class="mc-track-desc">
-              Engineered backend analytics structures. Worked with database normalization models in Oracle SQL and MySQL, executing optimized querying schemas for rapid data aggregation.
-            </p>
-          </div>
-        </div>
-
-        <!-- Node 4: Elite Coders Winter of Code -->
-        <div class="mc-track-item reveal reveal-right">
-          <div class="mc-track-node">
-            <span class="mc-node-icon">🛤️</span>
-          </div>
-          <div class="mc-panel mc-track-panel">
-            <div class="mc-track-meta">
-              <span class="mc-track-date">Jan 2026 – March 2026</span>
-            </div>
-            <h3 class="mc-track-role">Open Source Contributor</h3>
-            <div class="mc-track-company">Elite Coders Winter of Code</div>
-            <p class="mc-track-desc">
-              Contributed to high-performance open-source libraries. Refactored structural computational algorithms in C++ and Python, increasing efficiency by processing batch matrices concurrently.
-            </p>
-          </div>
-        </div>
-
-        <!-- Node 5: Winter of Code Social -->
-        <div class="mc-track-item reveal reveal-left">
-          <div class="mc-track-node">
-            <span class="mc-node-icon">🛤️</span>
-          </div>
-          <div class="mc-panel mc-track-panel">
-            <div class="mc-track-meta">
-              <span class="mc-track-date">Dec 2025 – Feb 2026</span>
-            </div>
-            <h3 class="mc-track-role">Open Source Contributor</h3>
-            <div class="mc-track-company">Winter of Code Social</div>
-            <p class="mc-track-desc">
-              Collaborated on social welfare software initiatives. Engineered modular Python utilities, fixed bugs in public data processing pipelines, and practiced robust version control in a team of global developers.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SKILLS SECTION — INVENTORY SYSTEM WITH LABELS BELOW
-       ========================================== -->
-  <section class="mc-section" id="skills">
-    <div class="container">
-      <div class="mc-section-header reveal">
-        <div class="mc-section-eyebrow"><i class="ri-briefcase-3-fill"></i> TECH STACK SLOTS</div>
-        <h2 class="mc-section-title">PLAYER INVENTORY</h2>
-      </div>
-
-      <div class="mc-inventory-window reveal">
-        <div class="mc-inventory-header">
-          <span class="mc-inv-title">CRAFTING &amp; EQUIPMENT INVENTORY</span>
-          <span class="mc-inv-hint">Hover or tap items for detailed stats</span>
-        </div>
-
-        <!-- 9-Slot Hotbar Section with Skill Names Below -->
-        <div class="mc-hotbar-section">
-          <div class="mc-hotbar-label">PRIMARY HOTBAR</div>
-          <div class="mc-hotbar-slots">
-
-            <!-- Slot 1: Python -->
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-slot="1" data-title="Python" data-category="Programming Language" data-desc="Primary language for Data Science, Machine Learning & Automation." data-tools="Pandas, NumPy, Scikit-learn, Flask" data-prof="95%">
-                <span class="mc-slot-number">1</span>
-                <i class="devicon-python-plain mc-slot-icon python-color"></i>
-                <span class="mc-item-count">64</span>
-              </div>
-              <span class="mc-slot-label-text">Python</span>
-            </div>
-
-            <!-- Slot 2: SQL -->
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-slot="2" data-title="SQL & Database Querying" data-category="Database Language" data-desc="Relational querying, schema modeling, data extraction & transformations." data-tools="MySQL, Oracle SQL" data-prof="90%">
-                <span class="mc-slot-number">2</span>
-                <i class="devicon-mysql-plain mc-slot-icon sql-color"></i>
-                <span class="mc-item-count">64</span>
-              </div>
-              <span class="mc-slot-label-text">SQL</span>
-            </div>
-
-            <!-- Slot 3: Machine Learning -->
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-slot="3" data-title="Scikit-Learn & ML" data-category="Machine Learning Framework" data-desc="Predictive algorithms, TF-IDF, Cosine Similarity & Regression pipelines." data-tools="Scikit-Learn, Regression, NetworkX" data-prof="88%">
-                <span class="mc-slot-number">3</span>
-                <i class="devicon-scikitlearn-plain mc-slot-icon ml-color"></i>
-                <span class="mc-item-count">64</span>
-              </div>
-              <span class="mc-slot-label-text">Scikit-Learn</span>
-            </div>
-
-            <!-- Slot 4: Pandas -->
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-slot="4" data-title="Pandas" data-category="Data Manipulation" data-desc="DataFrame indexing, data cleaning, filtering & structural aggregations." data-tools="Python, Dataframes" data-prof="92%">
-                <span class="mc-slot-number">4</span>
-                <i class="devicon-pandas-plain mc-slot-icon pandas-color"></i>
-                <span class="mc-item-count">64</span>
-              </div>
-              <span class="mc-slot-label-text">Pandas</span>
-            </div>
-
-            <!-- Slot 5: NumPy -->
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-slot="5" data-title="NumPy" data-category="Numerical Computing" data-desc="Vectorized array calculations, matrix math & numeric pipelines." data-tools="Matrices, Numeric Python" data-prof="90%">
-                <span class="mc-slot-number">5</span>
-                <i class="devicon-numpy-plain mc-slot-icon numpy-color"></i>
-                <span class="mc-item-count">64</span>
-              </div>
-              <span class="mc-slot-label-text">NumPy</span>
-            </div>
-
-            <!-- Slot 6: Power BI -->
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-slot="6" data-title="Power BI" data-category="Business Intelligence" data-desc="Interactive business dashboards, KPI visual reporting & DAX measure creation." data-tools="Dashboards, Report Building" data-prof="85%">
-                <span class="mc-slot-number">6</span>
-                <i class="ri-dashboard-3-fill mc-slot-icon powerbi-color"></i>
-                <span class="mc-item-count">64</span>
-              </div>
-              <span class="mc-slot-label-text">Power BI</span>
-            </div>
-
-            <!-- Slot 7: Git -->
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-slot="7" data-title="Git & GitHub" data-category="Version Control" data-desc="Branching strategies, conflict resolution, PR workflows & code maintenance." data-tools="Git CLI, GitHub Actions" data-prof="90%">
-                <span class="mc-slot-number">7</span>
-                <i class="devicon-git-plain mc-slot-icon git-color"></i>
-                <span class="mc-item-count">64</span>
-              </div>
-              <span class="mc-slot-label-text">Git &amp; GitHub</span>
-            </div>
-
-            <!-- Slot 8: Flask -->
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-slot="8" data-title="Flask" data-category="Python Microframework" data-desc="REST API deployment, web routing & backend recommendation integration." data-tools="REST APIs, Render Deployment" data-prof="85%">
-                <span class="mc-slot-number">8</span>
-                <i class="ri-flask-line mc-slot-icon flask-color"></i>
-                <span class="mc-item-count">64</span>
-              </div>
-              <span class="mc-slot-label-text">Flask</span>
-            </div>
-
-            <!-- Slot 9: C++ -->
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-slot="9" data-title="C++" data-category="Systems Programming" data-desc="High-performance algorithms, batch computation & memory management." data-tools="Data Structures & Algorithms" data-prof="82%">
-                <span class="mc-slot-number">9</span>
-                <i class="devicon-cplusplus-plain mc-slot-icon cpp-color"></i>
-                <span class="mc-item-count">64</span>
-              </div>
-              <span class="mc-slot-label-text">C++</span>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Main Storage Inventory Slots Grid with Labels Below -->
-        <div class="mc-main-inv-section">
-          <div class="mc-hotbar-label">STORAGE SLOTS</div>
-          <div class="mc-grid-slots">
-
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-title="Matplotlib" data-category="Data Visualization" data-desc="Static & custom statistical charts." data-tools="Python Plotting" data-prof="88%">
-                <i class="devicon-matplotlib-plain mc-slot-icon"></i>
-              </div>
-              <span class="mc-slot-label-text">Matplotlib</span>
-            </div>
-
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-title="Seaborn" data-category="Statistical Graphics" data-desc="Advanced statistical heatmaps & distribution graphs." data-tools="Seaborn Visuals" data-prof="85%">
-                <i class="ri-bar-chart-2-fill mc-slot-icon"></i>
-              </div>
-              <span class="mc-slot-label-text">Seaborn</span>
-            </div>
-
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-title="MS Excel" data-category="Data Analytics" data-desc="Pivot tables, formulas, VLOOKUP & analytical summaries." data-tools="Spreadsheets" data-prof="88%">
-                <i class="ri-file-excel-2-fill mc-slot-icon excel-color"></i>
-              </div>
-              <span class="mc-slot-label-text">MS Excel</span>
-            </div>
-
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-title="Oracle SQL" data-category="Enterprise RDBMS" data-desc="Database normalization models & optimized querying." data-tools="Oracle Database" data-prof="84%">
-                <i class="devicon-oracle-original mc-slot-icon oracle-color"></i>
-              </div>
-              <span class="mc-slot-label-text">Oracle SQL</span>
-            </div>
-
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-title="Render Cloud" data-category="Cloud Deployment" data-desc="Web application hosting & continuous deployment." data-tools="PaaS Deployment" data-prof="82%">
-                <i class="ri-cloud-line mc-slot-icon"></i>
-              </div>
-              <span class="mc-slot-label-text">Render</span>
-            </div>
-
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-title="Data Cleaning" data-category="Data Engineering" data-desc="Handling missing values, outlier detection & preprocessing." data-tools="EDA Pipeline" data-prof="92%">
-                <i class="ri-magic-line mc-slot-icon"></i>
-              </div>
-              <span class="mc-slot-label-text">Data Cleaning</span>
-            </div>
-
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-title="Exploratory Data Analysis" data-category="Analytical Science" data-desc="Pattern discovery, hypothesis testing & data insights." data-tools="Exploratory Analysis" data-prof="94%">
-                <i class="ri-search-eye-line mc-slot-icon"></i>
-              </div>
-              <span class="mc-slot-label-text">EDA</span>
-            </div>
-
-            <div class="mc-skill-item">
-              <div class="mc-slot" data-title="Open Source" data-category="Collaboration" data-desc="Remote teamwork, code reviews & community contributions." data-tools="GSoC/CWoC/NSoC" data-prof="95%">
-                <i class="ri-global-line mc-slot-icon"></i>
-              </div>
-              <span class="mc-slot-label-text">Open Source</span>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       CERTIFICATES SECTION — ENCHANTED CREDENTIALS
-       ========================================== -->
-  <section class="mc-section mc-section-dark" id="certificates">
-    <div class="container">
-      <div class="mc-section-header reveal">
-        <div class="mc-section-eyebrow"><i class="ri-award-fill"></i> ENCHANTED CREDENTIALS</div>
-        <h2 class="mc-section-title">CERTIFICATES &amp; ADVANCEMENTS</h2>
-      </div>
-
-      <div class="mc-certs-grid">
-
-        <!-- Cert 1: Oracle -->
-        <div class="mc-cert-card reveal reveal-delay-1">
-          <div class="mc-cert-frame">
-            <img src="oracle.jpeg" alt="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate" class="mc-cert-img" loading="lazy">
-            <div class="mc-cert-enchant-glow"></div>
-          </div>
-          <div class="mc-cert-info">
-            <span class="mc-cert-tag">ORACLE CERTIFIED</span>
-            <h3 class="mc-cert-title">Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h3>
-            <p class="mc-cert-desc">Validated understanding of core artificial intelligence concepts, machine learning algorithms, deep learning neural networks, and Oracle's GenAI cloud capabilities.</p>
-            <a href="oracle.jpeg" target="_blank" class="mc-btn mc-btn-sm mc-btn-gold">View Scroll <i class="ri-external-link-line"></i></a>
-          </div>
-        </div>
-
-        <!-- Cert 2: Nexus -->
-        <div class="mc-cert-card reveal reveal-delay-2">
-          <div class="mc-cert-frame">
-            <img src="Nexus.png" alt="Nexus Spring of Code Certificate" class="mc-cert-img" loading="lazy">
-            <div class="mc-cert-enchant-glow"></div>
-          </div>
-          <div class="mc-cert-info">
-            <span class="mc-cert-tag">OPEN SOURCE</span>
-            <h3 class="mc-cert-title">Nexus Spring of Code</h3>
-            <p class="mc-cert-desc">Recognized for contribution milestones across several open source projects, highlighting mastery of Git pipelines and collaborative Python programming.</p>
-            <a href="Nexus.png" target="_blank" class="mc-btn mc-btn-sm mc-btn-gold">View Scroll <i class="ri-external-link-line"></i></a>
-          </div>
-        </div>
-
-        <!-- Cert 3: Winter of Code -->
-        <div class="mc-cert-card reveal reveal-delay-3">
-          <div class="mc-cert-frame">
-            <img src="Winter.png" alt="Winter of Code Social Certificate" class="mc-cert-img" loading="lazy">
-            <div class="mc-cert-enchant-glow"></div>
-          </div>
-          <div class="mc-cert-info">
-            <span class="mc-cert-tag">OPEN SOURCE</span>
-            <h3 class="mc-cert-title">Winter of Code Social Certificate</h3>
-            <p class="mc-cert-desc">Awarded for active coding contributions in social impact repository environments, debugging analytics tools, and deploying clean code.</p>
-            <a href="Winter.png" target="_blank" class="mc-btn mc-btn-sm mc-btn-gold">View Scroll <i class="ri-external-link-line"></i></a>
-          </div>
-        </div>
-
-        <!-- Cert 4: Elite Coders -->
-        <div class="mc-cert-card reveal reveal-delay-1">
-          <div class="mc-cert-frame">
-            <img src="Elite coders.png" alt="Elite Coders Winter of Code Certificate" class="mc-cert-img" loading="lazy">
-            <div class="mc-cert-enchant-glow"></div>
-          </div>
-          <div class="mc-cert-info">
-            <span class="mc-cert-tag">OPEN SOURCE</span>
-            <h3 class="mc-cert-title">Elite Coders Winter of Code</h3>
-            <p class="mc-cert-desc">Completed challenging algorithm optimizations, refactoring complex structural software in a high-intensity collaborative coding environment.</p>
-            <a href="Elite coders.png" target="_blank" class="mc-btn mc-btn-sm mc-btn-gold">View Scroll <i class="ri-external-link-line"></i></a>
-          </div>
-        </div>
-
-        <!-- Cert 5: CWD Data Science -->
-        <div class="mc-cert-card reveal reveal-delay-2">
-          <div class="mc-cert-frame">
-            <img src="CWD.png" alt="The Ultimate Job Ready Data Science Course Certificate" class="mc-cert-img" loading="lazy">
-            <div class="mc-cert-enchant-glow"></div>
-          </div>
-          <div class="mc-cert-info">
-            <span class="mc-cert-tag">DATA SCIENCE CERTIFICATE</span>
-            <h3 class="mc-cert-title">The Ultimate Job Ready Data Science Course</h3>
-            <p class="mc-cert-desc">Comprehensive training covering end-to-end data cleaning, SQL modeling, statistical hypothesis testing, machine learning pipelines, and dashboard deployments.</p>
-            <a href="CWD.png" target="_blank" class="mc-btn mc-btn-sm mc-btn-gold">View Scroll <i class="ri-external-link-line"></i></a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       PROJECTS SECTION — CHEST LOOT SYSTEM
-       ========================================== -->
-  <section class="mc-section" id="projects">
-    <div class="container">
-      <div class="mc-section-header reveal">
-        <div class="mc-section-eyebrow"><i class="ri-archive-stack-fill"></i> LOOT CONTAINERS</div>
-        <h2 class="mc-section-title">PROJECT CHESTS</h2>
-      </div>
-
-      <!-- FEATURED DIAMOND CHEST: BangaBites -->
-      <div class="mc-project-chest-featured reveal" id="bangabites">
-        <div class="mc-chest-badge"><i class="ri-sparkling-fill"></i> FEATURED DIAMOND CHEST</div>
-
-        <div class="mc-chest-featured-grid">
-          <!-- Left: Chest Visual -->
-          <div class="mc-chest-visual-box">
-            <div class="mc-chest-graphic mc-diamond-chest">
-              <div class="mc-chest-lid"></div>
-              <div class="mc-chest-body"></div>
-              <div class="mc-chest-lock"></div>
-            </div>
-            <div class="mc-loot-beam"></div>
-          </div>
-
-          <!-- Right: Info -->
-          <div class="mc-chest-featured-info">
-            <div class="mc-tags-row">
-              <span class="mc-tag mc-tag-cyan">ML Recommendation</span>
-              <span class="mc-tag mc-tag-cyan">Flask REST API</span>
-              <span class="mc-tag mc-tag-green"><i class="ri-global-line"></i> Deployed</span>
-            </div>
-
-            <h3 class="mc-project-title">BangaBites</h3>
-            <p class="mc-project-subtitle">Smart Restaurant Recommendation System for Bengaluru</p>
-
-            <p class="mc-project-desc">
-              BangaBites is a deployed content-based restaurant recommendation system focused on Bengaluru restaurants. It recommends restaurants similar to a user's selected restaurant using TF-IDF and Cosine Similarity, while also considering weighted rating, popularity, and budget compatibility.
-            </p>
-
-            <div class="mc-project-features-mini">
-              <span><i class="ri-checkbox-circle-fill"></i> TF-IDF &amp; Cosine Similarity engine</span>
-              <span><i class="ri-checkbox-circle-fill"></i> Weighted rating &amp; budget scoring</span>
-              <span><i class="ri-checkbox-circle-fill"></i> Cloud-deployed Flask REST API on Render</span>
-            </div>
-
-            <div class="mc-chest-actions">
-              <button class="mc-btn mc-btn-primary mc-open-modal-btn" data-project="bangabites">
-                <i class="ri-archive-line"></i> OPEN CHEST DETAILS
-              </button>
-              <a href="https://bangabites.onrender.com/" target="_blank" class="mc-btn mc-btn-gold">
-                <i class="ri-external-link-line"></i> LIVE DEMO
-              </a>
-              <a href="https://github.com/Ankitpardeshiii/BangaBites" target="_blank" class="mc-btn mc-btn-dark">
-                <i class="ri-github-fill"></i> GITHUB
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- OTHER PROJECT CHESTS GRID -->
-      <div class="mc-chests-grid">
-
-        <!-- Chest 1: Behind The Feed -->
-        <div class="mc-chest-card reveal reveal-delay-1" data-project="behindthefeed">
-          <div class="mc-chest-icon-area">
-            <div class="mc-chest-graphic mc-gold-chest">
-              <div class="mc-chest-lid"></div>
-              <div class="mc-chest-body"></div>
-              <div class="mc-chest-lock"></div>
-            </div>
-          </div>
-          <div class="mc-chest-card-content">
-            <span class="mc-project-num">01 — DATA ANALYSIS</span>
-            <h3 class="mc-project-card-title">Behind The Feed</h3>
-            <p class="mc-project-card-desc">A hands-on Instagram data analysis project that collects, cleans, and analyzes raw user data to extract insights on engagement trends and posting frequency.</p>
-            <div class="mc-card-tags">
+            <div class="mc-quest-tags">
               <span class="mc-tag">Python</span>
               <span class="mc-tag">Pandas</span>
-              <span class="mc-tag">Matplotlib</span>
+              <span class="mc-tag">NumPy</span>
+              <span class="mc-tag">SQL</span>
+              <span class="mc-tag">Power BI</span>
             </div>
-            <div class="mc-card-actions">
-              <button class="mc-btn mc-btn-sm mc-btn-primary mc-open-modal-btn" data-project="behindthefeed">
-                <i class="ri-archive-line"></i> OPEN CHEST
-              </button>
-              <a href="https://github.com/Ankitpardeshiii/Behind-the-feed" target="_blank" class="mc-btn mc-btn-sm mc-btn-dark">
-                <i class="ri-github-fill"></i> REPO
-              </a>
+          </article>
+        </div>
+
+        <!-- Open Source Quest Timeline -->
+        <div class="mc-track-header-label"><i class="ri-git-commit-line"></i> OPEN SOURCE QUESTS &amp; PROGRAMS</div>
+
+        <div class="mc-track-container" id="quest-timeline">
+          <div class="mc-rails-line" aria-hidden="true">
+            <span class="mc-rails-progress" id="rails-progress"></span>
+          </div>
+
+          <div class="mc-track-item gsap-quest-item">
+            <div class="mc-track-node" aria-hidden="true"><span class="mc-node-block"></span></div>
+            <div class="mc-panel mc-track-panel">
+              <div class="mc-track-meta">
+                <span class="mc-track-date">July 2026 – Present</span>
+                <span class="mc-quest-status status-progress">IN PROGRESS · LEAD</span>
+              </div>
+              <h3 class="mc-track-role">Open Source Lead Contributor</h3>
+              <div class="mc-track-company">Elite Summer of Code</div>
+              <p class="mc-track-desc">Guiding incoming contributors on structural engineering practices. Conducting pull request reviews, validating data-science scripts, and leading architectural layouts for analytic modules.</p>
+            </div>
+          </div>
+
+          <div class="mc-track-item gsap-quest-item">
+            <div class="mc-track-node" aria-hidden="true"><span class="mc-node-block"></span></div>
+            <div class="mc-panel mc-track-panel">
+              <div class="mc-track-meta">
+                <span class="mc-track-date">April 2026 – July 2026</span>
+                <span class="mc-quest-status status-done">COMPLETED</span>
+              </div>
+              <h3 class="mc-track-role">Open Source Contributor</h3>
+              <div class="mc-track-company">GirlScript Summer of Code</div>
+              <p class="mc-track-desc">Maintained data visualization components in React/Python dashboards. Built dynamic graphing utilities and resolved complex Git merge conflicts on high-traffic open repositories.</p>
+            </div>
+          </div>
+
+          <div class="mc-track-item gsap-quest-item">
+            <div class="mc-track-node" aria-hidden="true"><span class="mc-node-block"></span></div>
+            <div class="mc-panel mc-track-panel">
+              <div class="mc-track-meta">
+                <span class="mc-track-date">April 2026 – July 2026</span>
+                <span class="mc-quest-status status-done">COMPLETED</span>
+              </div>
+              <h3 class="mc-track-role">Open Source Contributor</h3>
+              <div class="mc-track-company">Nexus Spring of Code</div>
+              <p class="mc-track-desc">Engineered backend analytics structures. Worked with database normalization models in Oracle SQL and MySQL, executing optimized querying schemas for rapid data aggregation.</p>
+            </div>
+          </div>
+
+          <div class="mc-track-item gsap-quest-item">
+            <div class="mc-track-node" aria-hidden="true"><span class="mc-node-block"></span></div>
+            <div class="mc-panel mc-track-panel">
+              <div class="mc-track-meta">
+                <span class="mc-track-date">Jan 2026 – March 2026</span>
+                <span class="mc-quest-status status-done">COMPLETED</span>
+              </div>
+              <h3 class="mc-track-role">Open Source Contributor</h3>
+              <div class="mc-track-company">Elite Coders Winter of Code</div>
+              <p class="mc-track-desc">Contributed to high-performance open-source libraries. Refactored structural computational algorithms in C++ and Python, increasing efficiency by processing batch matrices concurrently.</p>
+            </div>
+          </div>
+
+          <div class="mc-track-item gsap-quest-item">
+            <div class="mc-track-node" aria-hidden="true"><span class="mc-node-block"></span></div>
+            <div class="mc-panel mc-track-panel">
+              <div class="mc-track-meta">
+                <span class="mc-track-date">Dec 2025 – Feb 2026</span>
+                <span class="mc-quest-status status-done">COMPLETED</span>
+              </div>
+              <h3 class="mc-track-role">Open Source Contributor</h3>
+              <div class="mc-track-company">Winter of Code Social</div>
+              <p class="mc-track-desc">Collaborated on social welfare software initiatives. Engineered modular Python utilities, fixed bugs in public data processing pipelines, and practiced robust version control in a team of global developers.</p>
             </div>
           </div>
         </div>
-
-        <!-- Chest 2: Friend to Feature -->
-        <div class="mc-chest-card reveal reveal-delay-2" data-project="friendtofeature">
-          <div class="mc-chest-icon-area">
-            <div class="mc-chest-graphic mc-gold-chest">
-              <div class="mc-chest-lid"></div>
-              <div class="mc-chest-body"></div>
-              <div class="mc-chest-lock"></div>
-            </div>
-          </div>
-          <div class="mc-chest-card-content">
-            <span class="mc-project-num">02 — ML / GRAPHS</span>
-            <h3 class="mc-project-card-title">Friend to Feature</h3>
-            <p class="mc-project-card-desc">Explores social links and shared interests to identify potential connections and page recommendations through network graph analysis.</p>
-            <div class="mc-card-tags">
-              <span class="mc-tag">Scikit-Learn</span>
-              <span class="mc-tag">NetworkX</span>
-              <span class="mc-tag">Python</span>
-            </div>
-            <div class="mc-card-actions">
-              <button class="mc-btn mc-btn-sm mc-btn-primary mc-open-modal-btn" data-project="friendtofeature">
-                <i class="ri-archive-line"></i> OPEN CHEST
-              </button>
-              <a href="https://github.com/Ankitpardeshiii/Friends-to-feature" target="_blank" class="mc-btn mc-btn-sm mc-btn-dark">
-                <i class="ri-github-fill"></i> REPO
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Chest 3: Data Before Doors -->
-        <div class="mc-chest-card reveal reveal-delay-3" data-project="databeforedoors">
-          <div class="mc-chest-icon-area">
-            <div class="mc-chest-graphic mc-gold-chest">
-              <div class="mc-chest-lid"></div>
-              <div class="mc-chest-body"></div>
-              <div class="mc-chest-lock"></div>
-            </div>
-          </div>
-          <div class="mc-chest-card-content">
-            <span class="mc-project-num">03 — PREDICTIVE ML</span>
-            <h3 class="mc-project-card-title">Data Before Doors</h3>
-            <p class="mc-project-card-desc">Real-time house price prediction model using machine learning, regression models, feature selection, and validation algorithms for property valuation.</p>
-            <div class="mc-card-tags">
-              <span class="mc-tag">Python</span>
-              <span class="mc-tag">Sklearn</span>
-              <span class="mc-tag">Regression</span>
-            </div>
-            <div class="mc-card-actions">
-              <button class="mc-btn mc-btn-sm mc-btn-primary mc-open-modal-btn" data-project="databeforedoors">
-                <i class="ri-archive-line"></i> OPEN CHEST
-              </button>
-              <a href="https://github.com/Ankitpardeshiii/Data-Before-Doors" target="_blank" class="mc-btn mc-btn-sm mc-btn-dark">
-                <i class="ri-github-fill"></i> REPO
-              </a>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ==========================================
+         SECTION 07 — ADVANCEMENTS / CERTIFICATES
+         ========================================== -->
+    <section class="mc-section mc-section-alt" id="certificates">
+      <div class="container">
+        <div class="mc-section-header">
+          <div class="mc-section-eyebrow"><i class="ri-award-fill"></i> VERIFIED CREDENTIALS <span> / 05</span></div>
+          <h2 class="mc-section-title js-split-text">CERTIFICATES</h2>
+          <p class="mc-section-intro">Selected credentials and open-source program certificates.</p>
+        </div>
+
+        <div class="mc-certs-grid">
+          <article class="mc-cert-card gsap-stagger-cert">
+            <div class="mc-cert-frame mc-cert-trigger" data-cert-src="oracle.jpeg" data-cert-title="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate" data-cursor="VIEW">
+              <img src="oracle.jpeg" alt="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate" class="mc-cert-img" loading="lazy" decoding="async">
+              <span class="mc-adv-badge" title="Advancement Unlocked"><i class="ri-medal-fill"></i></span>
+            </div>
+            <div class="mc-cert-info">
+              <span class="mc-cert-tag">ORACLE CERTIFIED · 2025</span>
+              <h3 class="mc-cert-title">Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h3>
+              <p class="mc-cert-desc">Validated understanding of core artificial intelligence concepts, machine learning algorithms, deep learning neural networks, and Oracle's GenAI cloud capabilities.</p>
+              <div class="mc-cert-actions">
+                <button type="button" class="mc-btn mc-btn-sm mc-btn-sand mc-cert-trigger" data-cert-src="oracle.jpeg" data-cert-title="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate">
+                  <i class="ri-zoom-in-line"></i> Inspect
+                </button>
+                <a href="oracle.jpeg" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm mc-btn-secondary">
+                  Open <i class="ri-external-link-line"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="mc-cert-card gsap-stagger-cert">
+            <div class="mc-cert-frame mc-cert-trigger" data-cert-src="Nexus.png" data-cert-title="Nexus Spring of Code" data-cursor="VIEW">
+              <img src="Nexus.png" alt="Nexus Spring of Code Certificate" class="mc-cert-img" loading="lazy" decoding="async">
+              <span class="mc-adv-badge" title="Advancement Unlocked"><i class="ri-git-branch-fill"></i></span>
+            </div>
+            <div class="mc-cert-info">
+              <span class="mc-cert-tag">OPEN SOURCE · 2026</span>
+              <h3 class="mc-cert-title">Nexus Spring of Code</h3>
+              <p class="mc-cert-desc">Recognized for contribution milestones across open source projects, highlighting Git pipelines and collaborative Python programming.</p>
+              <div class="mc-cert-actions">
+                <button type="button" class="mc-btn mc-btn-sm mc-btn-sand mc-cert-trigger" data-cert-src="Nexus.png" data-cert-title="Nexus Spring of Code">
+                  <i class="ri-zoom-in-line"></i> Inspect
+                </button>
+                <a href="Nexus.png" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm mc-btn-secondary">
+                  Open <i class="ri-external-link-line"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="mc-cert-card gsap-stagger-cert">
+            <div class="mc-cert-frame mc-cert-trigger" data-cert-src="Winter.png" data-cert-title="Winter of Code Social Certificate" data-cursor="VIEW">
+              <img src="Winter.png" alt="Winter of Code Social Certificate" class="mc-cert-img" loading="lazy" decoding="async">
+              <span class="mc-adv-badge" title="Advancement Unlocked"><i class="ri-code-s-slash-fill"></i></span>
+            </div>
+            <div class="mc-cert-info">
+              <span class="mc-cert-tag">OPEN SOURCE · 2026</span>
+              <h3 class="mc-cert-title">Winter of Code Social Certificate</h3>
+              <p class="mc-cert-desc">Awarded for active coding contributions in social impact repository environments, debugging analytics tools, and deploying clean code.</p>
+              <div class="mc-cert-actions">
+                <button type="button" class="mc-btn mc-btn-sm mc-btn-sand mc-cert-trigger" data-cert-src="Winter.png" data-cert-title="Winter of Code Social Certificate">
+                  <i class="ri-zoom-in-line"></i> Inspect
+                </button>
+                <a href="Winter.png" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm mc-btn-secondary">
+                  Open <i class="ri-external-link-line"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="mc-cert-card gsap-stagger-cert">
+            <div class="mc-cert-frame mc-cert-trigger" data-cert-src="Elite coders.png" data-cert-title="Elite Coders Winter of Code" data-cursor="VIEW">
+              <img src="Elite coders.png" alt="Elite Coders Winter of Code Certificate" class="mc-cert-img" loading="lazy" decoding="async">
+              <span class="mc-adv-badge" title="Advancement Unlocked"><i class="ri-cpu-line"></i></span>
+            </div>
+            <div class="mc-cert-info">
+              <span class="mc-cert-tag">OPEN SOURCE · 2026</span>
+              <h3 class="mc-cert-title">Elite Coders Winter of Code</h3>
+              <p class="mc-cert-desc">Completed algorithm optimizations and refactored structural software in a collaborative coding environment.</p>
+              <div class="mc-cert-actions">
+                <button type="button" class="mc-btn mc-btn-sm mc-btn-sand mc-cert-trigger" data-cert-src="Elite coders.png" data-cert-title="Elite Coders Winter of Code">
+                  <i class="ri-zoom-in-line"></i> Inspect
+                </button>
+                <a href="Elite coders.png" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm mc-btn-secondary">
+                  Open <i class="ri-external-link-line"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="mc-cert-card gsap-stagger-cert">
+            <div class="mc-cert-frame mc-cert-trigger" data-cert-src="CWD.png" data-cert-title="The Ultimate Job Ready Data Science Course" data-cursor="VIEW">
+              <img src="CWD.png" alt="The Ultimate Job Ready Data Science Course Certificate" class="mc-cert-img" loading="lazy" decoding="async">
+              <span class="mc-adv-badge" title="Advancement Unlocked"><i class="ri-bar-chart-grouped-fill"></i></span>
+            </div>
+            <div class="mc-cert-info">
+              <span class="mc-cert-tag">DATA SCIENCE</span>
+              <h3 class="mc-cert-title">The Ultimate Job Ready Data Science Course</h3>
+              <p class="mc-cert-desc">Comprehensive training covering end-to-end data cleaning, SQL modeling, statistical hypothesis testing, machine learning pipelines, and dashboard deployments.</p>
+              <div class="mc-cert-actions">
+                <button type="button" class="mc-btn mc-btn-sm mc-btn-sand mc-cert-trigger" data-cert-src="CWD.png" data-cert-title="The Ultimate Job Ready Data Science Course">
+                  <i class="ri-zoom-in-line"></i> Inspect
+                </button>
+                <a href="CWD.png" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm mc-btn-secondary">
+                  Open <i class="ri-external-link-line"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 08 — CONTACT / CRAFTING TABLE
+         ========================================== -->
+    <section class="mc-section" id="contact">
+      <div class="container">
+        <div class="mc-section-header">
+          <div class="mc-section-eyebrow"><i class="ri-hammer-fill"></i> CONTACT <span> / 06</span></div>
+          <h2 class="mc-section-title js-split-text">LET'S MAKE SOMETHING USEFUL</h2>
+          <p class="mc-section-intro">For a project, collaboration or opportunity, reach out directly.</p>
+        </div>
+
+        <div class="mc-contact-grid">
+          <!-- Direct Channels -->
+          <div class="mc-panel mc-craft-panel gsap-reveal-left">
+            <div class="mc-panel-header">
+              <span class="mc-panel-title">DIRECT CHANNELS</span>
+              <span class="mc-panel-tag">OPEN TO COLLABORATION</span>
+            </div>
+
+            <p class="mc-craft-intro">
+              Whether you are looking for an AI/ML developer, data analyst, or open-source collaborator, reach out directly through any of the channels below.
+            </p>
+
+            <div class="mc-trade-items">
+              <div class="mc-trade-slot">
+                <div class="mc-trade-icon"><i class="ri-mail-send-fill"></i></div>
+                <div class="mc-trade-info">
+                  <span class="mc-trade-label">EMAIL</span>
+                  <a href="mailto:ankitpardeshi2025@gmail.com" class="mc-trade-link">ankitpardeshi2025@gmail.com</a>
+                </div>
+                <button type="button" class="mc-trade-copy-btn" data-copy="ankitpardeshi2025@gmail.com" title="Copy email address">
+                  <i class="ri-file-copy-line"></i> <span>Copy</span>
+                </button>
+              </div>
+
+              <div class="mc-trade-slot">
+                <div class="mc-trade-icon"><i class="ri-github-fill"></i></div>
+                <div class="mc-trade-info">
+                  <span class="mc-trade-label">GITHUB</span>
+                  <a href="https://github.com/Ankitpardeshiii" target="_blank" rel="noopener noreferrer" class="mc-trade-link">github.com/Ankitpardeshiii</a>
+                </div>
+                <button type="button" class="mc-trade-copy-btn" data-copy="https://github.com/Ankitpardeshiii" title="Copy GitHub URL">
+                  <i class="ri-file-copy-line"></i> <span>Copy</span>
+                </button>
+              </div>
+
+              <div class="mc-trade-slot">
+                <div class="mc-trade-icon"><i class="ri-linkedin-box-fill"></i></div>
+                <div class="mc-trade-info">
+                  <span class="mc-trade-label">LINKEDIN</span>
+                  <a href="https://www.linkedin.com/in/ankitpardeshi05" target="_blank" rel="noopener noreferrer" class="mc-trade-link">linkedin.com/in/ankitpardeshi05</a>
+                </div>
+                <button type="button" class="mc-trade-copy-btn" data-copy="https://www.linkedin.com/in/ankitpardeshi05" title="Copy LinkedIn URL">
+                  <i class="ri-file-copy-line"></i> <span>Copy</span>
+                </button>
+              </div>
+
+              <div class="mc-trade-slot">
+                <div class="mc-trade-icon"><i class="ri-global-line"></i></div>
+                <div class="mc-trade-info">
+                  <span class="mc-trade-label">PORTFOLIO</span>
+                  <a href="https://ankitpardeshi.xyz" target="_blank" rel="noopener noreferrer" class="mc-trade-link">ankitpardeshi.xyz</a>
+                </div>
+              </div>
+
+              <div class="mc-trade-slot">
+                <div class="mc-trade-icon"><i class="ri-instagram-line"></i></div>
+                <div class="mc-trade-info">
+                  <span class="mc-trade-label">INSTAGRAM</span>
+                  <a href="https://www.instagram.com/ankitpardeshii" target="_blank" rel="noopener noreferrer" class="mc-trade-link">@ankitpardeshii</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crafting Table Email Composer -->
+          <div class="mc-panel mc-craft-form-panel gsap-reveal-right">
+            <div class="mc-panel-header">
+              <span class="mc-panel-title">CRAFTING TABLE COMPOSER</span>
+              <span class="mc-panel-tag">DIRECT MAILTO</span>
+            </div>
+
+            <div class="mc-crafting-grid-bar" id="crafting-grid-bar" aria-hidden="true">
+              <div class="mc-craft-3x3">
+                <span class="mc-craft-cell filled-oak" data-craft-group="name"></span>
+                <span class="mc-craft-cell filled-grass" data-craft-group="name"></span>
+                <span class="mc-craft-cell filled-oak" data-craft-group="name"></span>
+                <span class="mc-craft-cell filled-stone" data-craft-group="email"></span>
+                <span class="mc-craft-cell filled-sand" data-craft-group="email"></span>
+                <span class="mc-craft-cell filled-stone" data-craft-group="email"></span>
+                <span class="mc-craft-cell" data-craft-group="message"></span>
+                <span class="mc-craft-cell filled-oak" data-craft-group="message"></span>
+                <span class="mc-craft-cell" data-craft-group="message"></span>
+              </div>
+              <span class="mc-craft-arrow">➔</span>
+              <div class="mc-craft-output" id="craft-output">
+                <i class="ri-hammer-fill"></i>
+                <span>COLLAB</span>
+              </div>
+            </div>
+
+            <form id="contactForm" class="mc-quest-form" novalidate>
+              <div class="mc-form-group">
+                <label for="name" class="mc-form-label">YOUR NAME</label>
+                <input type="text" id="name" name="name" class="mc-form-input" placeholder="e.g. Ankit" required autocomplete="name">
+              </div>
+
+              <div class="mc-form-group">
+                <label for="email" class="mc-form-label">YOUR EMAIL</label>
+                <input type="email" id="email" name="email" class="mc-form-input" placeholder="ankitpardeshi2025@gmail.com" required autocomplete="email">
+              </div>
+
+              <div class="mc-form-group">
+                <label for="message" class="mc-form-label">PROJECT OR MESSAGE</label>
+                <textarea id="message" name="message" class="mc-form-input mc-textarea" placeholder="Tell me about your project, collaboration idea, or opportunity..." required></textarea>
+              </div>
+
+              <div class="mc-form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+
+              <button type="submit" class="mc-btn mc-btn-primary mc-btn-block" id="contact-submit-btn">
+                <span>Let's Build Something</span>
+                <i class="ri-send-plane-fill"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- ==========================================
-       CONTACT SECTION — VILLAGER TRADER & GOLEM SCENERY
-       ========================================== -->
-  <section class="mc-section mc-section-dark mc-section-golem" id="contact">
-    <div class="container">
-      <div class="mc-section-header reveal">
-        <div class="mc-section-eyebrow"><i class="ri-message-2-fill"></i> TRADER NPC &amp; QUESTS</div>
-        <h2 class="mc-section-title">CONTACT VILLAGER</h2>
-      </div>
-
-      <div class="mc-contact-grid">
-        <!-- Left: Villager Trader NPC Box -->
-        <div class="mc-panel mc-villager-panel reveal reveal-left">
-          <div class="mc-villager-header">
-            <div class="mc-villager-avatar">🧑‍🌾</div>
-            <div class="mc-villager-speech">
-              <span class="mc-villager-name">VILLAGER TRADER ANKIT</span>
-              <p class="mc-villager-text">"Hrmm! Looking to trade data science ideas, discuss open-source roles, or build intelligent AI systems together?"</p>
-            </div>
-          </div>
-
-          <div class="mc-trade-items">
-            <div class="mc-trade-slot">
-              <div class="mc-slot"><i class="ri-mail-send-fill text-gold"></i></div>
-              <div class="mc-trade-info">
-                <span class="mc-trade-label">EMAIL ADDRESS</span>
-                <a href="mailto:ankitpardeshi2025@gmail.com" class="mc-trade-link">ankitpardeshi2025@gmail.com</a>
-              </div>
-            </div>
-
-            <div class="mc-trade-slot">
-              <div class="mc-slot"><i class="ri-linkedin-box-fill text-gold"></i></div>
-              <div class="mc-trade-info">
-                <span class="mc-trade-label">LINKEDIN PROFILE</span>
-                <a href="https://www.linkedin.com/in/ankitpardeshi05" target="_blank" class="mc-trade-link">ankitpardeshi05</a>
-              </div>
-            </div>
-
-            <div class="mc-trade-slot">
-              <div class="mc-slot"><i class="ri-github-fill text-gold"></i></div>
-              <div class="mc-trade-info">
-                <span class="mc-trade-label">GITHUB REPOSITORIES</span>
-                <a href="https://github.com/Ankitpardeshiii" target="_blank" class="mc-trade-link">Ankitpardeshiii</a>
-              </div>
-            </div>
-
-            <div class="mc-trade-slot">
-              <div class="mc-slot"><i class="ri-global-line text-gold"></i></div>
-              <div class="mc-trade-info">
-                <span class="mc-trade-label">PORTFOLIO DOMAIN</span>
-                <a href="https://ankitpardeshi.xyz" target="_blank" class="mc-trade-link">ankitpardeshi.xyz</a>
-              </div>
-            </div>
-
-            <div class="mc-trade-slot">
-              <div class="mc-slot"><i class="ri-instagram-line text-gold"></i></div>
-              <div class="mc-trade-info">
-                <span class="mc-trade-label">INSTAGRAM</span>
-                <a href="https://www.instagram.com/ankitpardeshii" target="_blank" class="mc-trade-link">@ankitpardeshii</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Quest Scroll Form -->
-        <div class="mc-panel mc-quest-panel reveal reveal-right">
-          <div class="mc-panel-header">
-            <span class="mc-panel-title">📜 QUEST FORM — SEND MESSAGE</span>
-            <span class="mc-panel-tag">+100 XP REWARD</span>
-          </div>
-
-          <form id="contactForm" class="mc-quest-form">
-            <div class="mc-form-group">
-              <label for="name" class="mc-form-label">YOUR NAME / CALLSIGN</label>
-              <input type="text" id="name" name="name" class="mc-form-input" placeholder="e.g. Alex" required autocomplete="off">
-            </div>
-
-            <div class="mc-form-group">
-              <label for="email" class="mc-form-label">YOUR EMAIL ADDRESS</label>
-              <input type="email" id="email" name="email" class="mc-form-input" placeholder="e.g. alex@gmail.com" required autocomplete="off">
-            </div>
-
-            <div class="mc-form-group">
-              <label for="message" class="mc-form-label">MESSAGE DETAILS</label>
-              <textarea id="message" name="message" class="mc-form-input mc-textarea" placeholder="Tell me about your project, role, or collaboration idea..." required></textarea>
-            </div>
-
-            <button type="submit" class="mc-btn mc-btn-primary mc-btn-block">
-              <span class="mc-btn-text">SEND QUEST MESSAGE</span>
-              <i class="ri-send-plane-fill"></i>
-            </button>
-          </form>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       FOOTER
+       SECTION 09 — CINEMATIC FOOTER
        ========================================== -->
   <footer class="mc-footer">
     <div class="container">
       <div class="mc-footer-box">
-        <div class="mc-footer-brand">
-          <span class="mc-block-icon">🟩</span> ANKIT PARDESHI
+        <div class="mc-footer-top">
+          <div>
+            <div class="mc-footer-brand">
+              <span class="mc-voxel-mark" aria-hidden="true"></span>
+              <span>ANKIT PARDESHI</span>
+            </div>
+            <p class="mc-footer-tagline">Data Science &amp; AI Student · Data Analyst · Open Source Contributor</p>
+          </div>
+          <a class="mc-footer-contact" href="mailto:ankitpardeshi2025@gmail.com">
+            START A CONVERSATION <i class="ri-arrow-up-right-line" aria-hidden="true"></i>
+          </a>
         </div>
 
-        <p class="mc-footer-tagline">Data Science &amp; AI Student · Data Analyst · Open Source Contributor</p>
+        <h2 class="mc-footer-signature" aria-label="Ankit Pardeshi">
+          <span>ANKIT</span><span>PARDESHI</span>
+        </h2>
+
+        <nav class="mc-footer-nav" aria-label="Footer Navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+        </nav>
 
         <div class="mc-footer-socials">
-          <a href="https://github.com/Ankitpardeshiii" target="_blank" class="mc-slot-btn" aria-label="GitHub"><i class="ri-github-fill"></i></a>
-          <a href="https://www.linkedin.com/in/ankitpardeshi05" target="_blank" class="mc-slot-btn" aria-label="LinkedIn"><i class="ri-linkedin-box-fill"></i></a>
-          <a href="https://ankitpardeshi.xyz" target="_blank" class="mc-slot-btn" aria-label="Portfolio Website"><i class="ri-global-line"></i></a>
+          <a href="https://github.com/Ankitpardeshiii" target="_blank" rel="noopener noreferrer" class="mc-slot-btn" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+          <a href="https://www.linkedin.com/in/ankitpardeshi05" target="_blank" rel="noopener noreferrer" class="mc-slot-btn" aria-label="LinkedIn"><i class="ri-linkedin-box-fill"></i></a>
+          <a href="https://ankitpardeshi.xyz" target="_blank" rel="noopener noreferrer" class="mc-slot-btn" aria-label="Portfolio Website"><i class="ri-global-line"></i></a>
           <a href="mailto:ankitpardeshi2025@gmail.com" class="mc-slot-btn" aria-label="Email"><i class="ri-mail-line"></i></a>
-          <a href="https://www.instagram.com/ankitpardeshii" target="_blank" class="mc-slot-btn" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
-          <!-- Easter egg secret block button -->
-          <button class="mc-slot-btn mc-easter-btn" id="easter-block-btn" title="Click secret block!"><i class="ri-emerald-fill text-gold"></i></button>
+          <a href="https://www.instagram.com/ankitpardeshii" target="_blank" rel="noopener noreferrer" class="mc-slot-btn" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
         </div>
 
         <div class="mc-footer-bottom">
-          <p>&copy; 2026 Ankit Pardeshi. Built with 💚 + ☕ by Ankit Pardeshi.</p>
+          <p>&copy; 2026 Ankit Pardeshi.</p>
+          <a href="#home">BACK TO TOP <i class="ri-arrow-up-line" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- ==========================================
-       AMBIENT AUDIO PLAYER WIDGET
+       PROJECT DETAILS MODAL
        ========================================== -->
-  <div class="mc-audio-player-widget" id="mc-audio-widget">
-    <button class="mc-audio-toggle-btn" id="audio-toggle-btn" aria-label="Enable background music" title="Toggle Ambient Music">
-      <span class="mc-audio-icon" id="audio-btn-icon">🎵</span>
-      <span class="mc-audio-text" id="audio-btn-text">AUDIO: OFF</span>
-    </button>
-    <audio id="bg-music" loop preload="none">
-      <source src="audio/minecraft-ambient.mp3" type="audio/mpeg">
-      <source src="audio/minecraft-theme.mp3" type="audio/mpeg">
-    </audio>
-  </div>
-
-  <!-- ==========================================
-       ITEM TOOLTIP POPUP (Fixed Floating)
-       ========================================== -->
-  <div class="mc-tooltip" id="mc-tooltip">
-    <div class="mc-tooltip-title" id="mc-tt-title">Python</div>
-    <div class="mc-tooltip-category" id="mc-tt-cat">Programming Language</div>
-    <div class="mc-tooltip-desc" id="mc-tt-desc">Primary language for Data Science & ML.</div>
-    <div class="mc-tooltip-tools" id="mc-tt-tools">Tools: Pandas, NumPy</div>
-    <div class="mc-tooltip-prof-wrap">
-      <span class="mc-tooltip-prof-label">Proficiency:</span>
-      <div class="mc-tooltip-prof-bar"><div class="mc-tooltip-prof-fill" id="mc-tt-fill"></div></div>
-    </div>
-  </div>
-
-  <!-- ==========================================
-       PROJECT CHEST MODAL
-       ========================================== -->
-  <div class="mc-modal-backdrop" id="mc-modal-backdrop">
+  <div class="mc-modal-backdrop" id="mc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
     <div class="mc-modal-container">
       <div class="mc-modal-header">
         <div class="mc-modal-title-wrap">
-          <span class="mc-modal-icon">📦</span>
-          <h2 class="mc-modal-title" id="modal-project-title">PROJECT CHEST</h2>
+          <i class="ri-archive-line mc-modal-icon"></i>
+          <h2 class="mc-modal-title" id="modal-project-title">PROJECT BUILD</h2>
         </div>
-        <button class="mc-modal-close" id="modal-close-btn" aria-label="Close Modal">&times;</button>
+        <button type="button" class="mc-modal-close" id="modal-close-btn" aria-label="Close Modal">&times;</button>
       </div>
 
       <div class="mc-modal-body">
-        <p class="mc-modal-subtitle" id="modal-project-subtitle">Subheading</p>
-        <p class="mc-modal-desc" id="modal-project-desc">Description</p>
+        <p class="mc-modal-subtitle" id="modal-project-subtitle"></p>
+        <p class="mc-modal-desc" id="modal-project-desc"></p>
 
-        <!-- Features Checklist -->
+        <div class="mc-modal-section" id="modal-pipeline-section">
+          <div class="mc-modal-section-title"><i class="ri-git-merge-line"></i> ARCHITECTURE &amp; DATA PIPELINE</div>
+          <div class="mc-modal-pipeline-flow" id="modal-pipeline-flow"></div>
+        </div>
+
+        <div class="mc-modal-section" id="modal-code-section">
+          <div class="mc-modal-section-title"><i class="ri-code-box-line"></i> CORE LOGIC &amp; CODE SNIPPET</div>
+          <div class="mc-code-snippet-box">
+            <div class="mc-code-header">
+              <span class="mc-code-filename" id="modal-code-filename"><i class="ri-file-code-line"></i> pipeline.py</span>
+              <button type="button" class="mc-copy-code-btn" id="modal-code-copy-btn" title="Copy Code Snippet">
+                <i class="ri-file-copy-line"></i> <span>COPY CODE</span>
+              </button>
+            </div>
+            <pre class="mc-code-pre"><code class="mc-code-content" id="modal-code-content"></code></pre>
+          </div>
+        </div>
+
         <div class="mc-modal-section">
           <div class="mc-modal-section-title"><i class="ri-checkbox-circle-line"></i> KEY FEATURES</div>
           <ul class="mc-modal-features-list" id="modal-features-list"></ul>
         </div>
 
-        <!-- AI Note (if applicable) -->
         <div class="mc-modal-ai-note" id="modal-ai-note" style="display: none;">
-          <i class="ri-sparkling-fill"></i>
+          <i class="ri-information-line"></i>
           <span id="modal-ai-note-text"></span>
         </div>
 
-        <!-- Tech Stack Slots -->
         <div class="mc-modal-section">
-          <div class="mc-modal-section-title"><i class="ri-briefcase-line"></i> EQUIPMENT &amp; TECH STACK</div>
+          <div class="mc-modal-section-title"><i class="ri-stack-line"></i> TECH STACK</div>
           <div class="mc-modal-tech-slots" id="modal-tech-slots"></div>
         </div>
 
-        <!-- Actions -->
         <div class="mc-modal-actions">
-          <a href="#" target="_blank" class="mc-btn mc-btn-gold" id="modal-demo-btn">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sand" id="modal-demo-btn">
             <i class="ri-external-link-line"></i> LIVE DEMO
           </a>
-          <a href="#" target="_blank" class="mc-btn mc-btn-primary" id="modal-github-btn">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-primary" id="modal-github-btn">
             <i class="ri-github-fill"></i> GITHUB REPOSITORY
           </a>
         </div>
@@ -1077,7 +1201,32 @@
     </div>
   </div>
 
-  <!-- Main JavaScript File -->
-  <script src="script.js"></script>
+  <!-- ==========================================
+       CERTIFICATE LIGHTBOX MODAL
+       ========================================== -->
+  <div class="mc-modal-backdrop" id="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="cert-lightbox-title">
+    <div class="mc-lightbox-container">
+      <div class="mc-modal-header">
+        <div class="mc-modal-title-wrap">
+          <i class="ri-award-fill mc-modal-icon"></i>
+          <h2 class="mc-modal-title" id="cert-lightbox-title">CERTIFICATE</h2>
+        </div>
+        <button type="button" class="mc-modal-close" id="cert-lightbox-close" aria-label="Close Certificate Lightbox">&times;</button>
+      </div>
+      <div class="mc-lightbox-body">
+        <img alt="" id="cert-lightbox-img" class="mc-lightbox-img">
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js for 3D Voxel Minecraft Earth (graceful 2D canvas fallback included) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <!-- GSAP Core + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <script src="minecraft-earth.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="biome-atmosphere.js" defer></script>
 </body>
 </html>
